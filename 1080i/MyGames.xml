@@ -23,13 +23,12 @@
                 <include>View_Options</include>
                 <!-- Other Options -->
                 <control type="button" id="55554">
-                    <include>DefContextMenuLabel</include>
+                    <include>DefContextButtonSectionLabel</include>
                     <label>14230</label>
                     <visible>!String.IsEmpty(Container.PluginName)</visible>
                 </control>
                 <control type="button" id="9099">
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                     <label>10140</label>
                     <onclick>Addon.OpenSettings($INFO[Container.PluginName])</onclick>
                     <visible>!String.IsEmpty(Container.PluginName)</visible>
@@ -49,7 +48,7 @@
                 <label>$VAR[GameAudioFlag]</label>
             </control>
             <control type="label" id="6603">
-                <label>$VAR[GameYear]</label>
+                <label>$INFO[ListItem.Year]</label>
             </control>
         </control>
     </controls>

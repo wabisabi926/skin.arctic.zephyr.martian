@@ -6,7 +6,12 @@
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(505)</visible>
-            <control type="panel" id="505">
+            <include content="List_Poster_Wall">
+                <param name="id" value="505" />
+                <param name="itemlayout_h" value="337" />
+                <param name="itemlayout_w" value="222" />
+                <param name="item_h" value="222" />
+                <param name="detailed" value="true" />
                 <visible>$EXP[Exp_View_505]</visible>
                 <top>206</top>
                 <right>70</right>
@@ -16,52 +21,10 @@
                 <onright>1614</onright>
                 <onup>505</onup>
                 <ondown>505</ondown>
-                <preloaditems>2</preloaditems>
                 <pagecontrol>1614</pagecontrol>
                 <viewtype label="31241">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="337" width="222">
-                    <control type="group">
-                        <height>222</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="505"/>
-                            <param name="height" value="222"/>
-                        </include>
-                    </control>
-                    <control type="textbox">
-                        <top>222</top>
-                        <left>20</left>
-                        <right>20</right>
-                        <height>106</height>
-                        <textcolor>Dark1</textcolor>
-                        <font>Tiny</font>
-                        <align>center</align>
-                        <autoscroll>false</autoscroll>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="337" width="222">
-                    <control type="group">
-                        <height>222</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="505"/>
-                            <param name="height" value="222"/>
-                            <param name="focused" value="true" />
-                        </include>
-                    </control>
-                    <control type="textbox">
-                        <top>222</top>
-                        <left>20</left>
-                        <right>20</right>
-                        <height>106</height>
-                        <textcolor>Dark1</textcolor>
-                        <font>Tiny</font>
-                        <align>center</align>
-                        <autoscroll>false</autoscroll>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar">
                 <param name="id" value="1614" />
             </include>
@@ -78,7 +41,11 @@
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(506)</visible>
-            <control type="panel" id="506">
+            <include content="List_Poster_Wall">
+                <param name="id" value="506" />
+                <param name="itemlayout_h" value="220" />
+                <param name="itemlayout_w" value="224" />
+                <param name="item_h" value="220" />
                 <visible>$EXP[Exp_View_506]</visible>
                 <top>206</top>
                 <right>70</right>
@@ -88,56 +55,23 @@
                 <onright>1615</onright>
                 <onup>506</onup>
                 <ondown>506</ondown>
-                <preloaditems>2</preloaditems>
                 <pagecontrol>1615</pagecontrol>
                 <viewtype label="31423">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="220" width="224">
-                    <include content="include.widget.poster">
-                        <param name="id" value="506"/>
-                        <param name="height" value="220"/>
-                    </include>
-                </itemlayout>
-                <focusedlayout height="220" width="224">
-                    <include content="include.widget.poster">
-                        <param name="id" value="506"/>
-                        <param name="height" value="220"/>
-                        <param name="focused" value="true" />
-                    </include>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar">
                 <param name="id" value="1615" />
             </include>
             <control type="group" description="Poster">
                 <left>SidePad</left>
                 <top>PosterPad</top>
-                <control type="image">
-                    <centertop>PosterH</centertop>
-                    <width>PosterH</width>
-                    <height>48</height>
-                    <aspectratio>stretch</aspectratio>
-                    <texture>diffuse/shadowspot.png</texture>
-                </control>
-                <control type="image">
-                    <width>PosterH</width>
-                    <height>PosterH</height>
-                    <texture border="5" colordiffuse="Fallback">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <width>PosterH</width>
-                    <height>PosterH</height>
-                    <fadetime>PosterFanartFadetime</fadetime>
-                    <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/listposter.png" background="true" fallback="$VAR[Image_Fallback_Icon]">$VAR[PosterImage]</texture>
-                </control>
-                <control type="image">
-                    <left>-24</left>
-                    <top>-24</top>
-                    <width>PosterShadowH</width>
-                    <height>PosterShadowH</height>
-                    <texture border="32" infill="false">common/$VAR[shadow-24]</texture>
-                </control>
+                <width>PosterH</width>
+                <height>PosterH</height>
+	            <include content="Layout_SidePoster">
+	                <param name="aspectratio" value="keep" />
+	                <param name="fadetime" value="PosterFanartFadetime" />            
+	                <param name="genre_bordersize" value="160" />
+	            </include>
             </control>
         </control>
     </include>
@@ -146,7 +80,12 @@
         <control type="group">
             <include>Animation.Common</include>
             <visible>Control.IsVisible(507)</visible>
-            <control type="panel" id="507">
+            <include content="List_Poster_Wall">
+                <param name="id" value="507" />
+                <param name="itemlayout_h" value="337" />
+                <param name="itemlayout_w" value="222" />
+                <param name="item_h" value="222" />
+                <param name="detailed" value="true" />
                 <visible>$EXP[Exp_View_507]</visible>
                 <top>206</top>
                 <right>70</right>
@@ -156,52 +95,10 @@
                 <onright>1616</onright>
                 <onup>507</onup>
                 <ondown>507</ondown>
-                <preloaditems>2</preloaditems>
                 <pagecontrol>1616</pagecontrol>
                 <viewtype label="536">list</viewtype>
                 <include>ScrolltimeViewsList</include>
-                <itemlayout height="337" width="222">
-                    <control type="group">
-                        <height>225</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="507"/>
-                            <param name="height" value="225"/>
-                        </include>
-                    </control>
-                    <control type="textbox">
-                        <top>222</top>
-                        <left>20</left>
-                        <right>20</right>
-                        <height>106</height>
-                        <textcolor>Dark1</textcolor>
-                        <font>Tiny</font>
-                        <align>center</align>
-                        <autoscroll>false</autoscroll>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </itemlayout>
-                <focusedlayout height="337" width="222">
-                    <control type="group">
-                        <height>225</height>
-                        <include content="include.widget.poster">
-                            <param name="id" value="507"/>
-                            <param name="height" value="225"/>
-                            <param name="focused" value="true" />
-                        </include>
-                    </control>
-                    <control type="textbox">
-                        <top>222</top>
-                        <left>20</left>
-                        <right>20</right>
-                        <height>106</height>
-                        <textcolor>Dark1</textcolor>
-                        <font>Tiny</font>
-                        <align>center</align>
-                        <autoscroll>false</autoscroll>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </focusedlayout>
-            </control>
+            </include>
             <include content="Furniture_Scrollbar">
                 <param name="id" value="1616" />
             </include>

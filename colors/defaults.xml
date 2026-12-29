@@ -39,10 +39,13 @@
 
     <color name="WatchedProgress">ff08de4b</color>
 
-    <color name="Box2">FFA7A7A7</color>
-    <color name="BoxNotification">CCA7A7A7</color>
-    <color name="BoxWidget">FFA7A7A7</color>
-    <color name="BoxHomerow">80A7A7A7</color> 
-    
+    <color name="Gold">ffFFD700</color>
+    <color name="Silver">ffF0F0F0</color>
+    <color name="Bronze">ffCD7F32</color>
+
+    <color name="Border">1affffff</color>
+    <color name="BorderNotification">2affffff</color>
+    <color name="BorderHomerow">2cffffff</color> 
+
     <color name="Fallback">ff333333</color>    
 </colors>

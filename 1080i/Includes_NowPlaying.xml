@@ -24,55 +24,48 @@
             <include condition="[$EXP[HomeIsModernMultiWidgets] | [ $EXP[HomeIsVerticalMultiWidgets] + Skin.HasSetting(homemenu.only.icons) + Skin.HasSetting(home.showicons)]]">NowPlaying_ClearArt</include>
 
             <!-- DiscArt -->
-            <include content="NowPlaying_VideoDiscArt">
-                <param name="visible" value="!Skin.HasSetting(extended.nowplaying.videowindow)" />
-            </include>
-            <include content="NowPlaying_VideoDiscArt">
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)">NowPlaying_VideoDiscArt</include>
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_VideoDiscArt">
                 <param name="left" value="667" />
-                <param name="visible" value="Skin.HasSetting(extended.nowplaying.videowindow)" />
             </include>
 
             <!-- Poster -->
-            <include content="NowPlaying_Poster">
-                <param name="visible" value="!Skin.HasSetting(extended.nowplaying.videowindow)" />
-            </include>
-            <include content="NowPlaying_Poster">
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)">NowPlaying_Poster</include>
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Poster">
                 <param name="left" value="551" />
-                <param name="visible" value="Skin.HasSetting(extended.nowplaying.videowindow)" />
             </include>
             <include content="NowPlaying_Square">
-                <param name="visible" value="![Skin.HasSetting(extended.nowplaying.videowindow) + [VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)]]" />
+                <param name="visible" value="Player.HasAudio" />
                 <param name="fallback_image" value="DefaultAudio.png"/>
             </include>
-            <include content="NowPlaying_Square">
-                <param name="left" value="551" />
-                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
-            <include content="NowPlaying_Square">
-                <param name="left" value="-10" />
-                <param name="visible" value="$EXP[IsPVRAudio] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_Square">
+                <param name="left" value="551" />
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
 
             <!-- Info Right -->
-            <include content="NowPlaying_InfoRight">
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_InfoRight">
                 <param name="left" value="561" />
-                <param name="visible" value="$EXP[IsVideo] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="$EXP[IsVideo]" />
             </include>
             <include content="NowPlaying_InfoRight">
                 <param name="left" value="0" />
                 <param name="visible" value="[$EXP[IsVideo] + !Skin.HasSetting(extended.nowplaying.videowindow)] | [$EXP[IsAudio] + Skin.HasSetting(extended.nowplaying.hidecd)] | [VideoPlayer.Content(musicvideos) + Skin.HasSetting(extended.nowplaying.hidecd)] | $EXP[IsPVRAudio]" />
             </include>
-            <include content="NowPlaying_InfoRight">
+            <include condition="Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_InfoRight">
                 <param name="left" value="661" />
-                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)] + Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
-            <include content="NowPlaying_InfoRight">
+            <include condition="!Skin.HasSetting(extended.nowplaying.hidecd)" content="NowPlaying_InfoRight">
                 <param name="left" value="140" />
-                <param name="visible" value="[$EXP[IsAudio] + !Skin.HasSetting(extended.nowplaying.hidecd)]" />
+                <param name="visible" value="$EXP[IsAudio]" />
             </include>
-            <include content="NowPlaying_InfoRight">
+            <include condition="!Skin.HasSetting(extended.nowplaying.videowindow)" content="NowPlaying_InfoRight">
                 <param name="left" value="100" />
-                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)] + !Skin.HasSetting(extended.nowplaying.videowindow)" />
+                <param name="visible" value="[$EXP[IsPVRVideo] | VideoPlayer.Content(musicvideos)]" />
             </include>
         </control>        
     </include>
@@ -559,7 +552,7 @@
             <visible>!Skin.HasSetting(extended.nowplaying.hidecd) + !$EXP[IsPVRAudio]</visible>
             <include content="DefDiscArtNowPlaying">
                 <param name="visible" value="Skin.HasSetting(osd.music.disc.fake.cd)" />
-                <param name="diffuse" value="diffuse/diffuse_cd.png" />
+                <param name="diffuse" value="diffuse/cd.png" />
                 <param name="discart" value="$VAR[Image_DiscArt_Music]" />
             </include>
             <include content="DefDiscArtNowPlaying">
@@ -572,11 +565,9 @@
     <include name="NowPlaying_VideoDiscArt">
 
         <!-- Video DiscArt -->
-        <param name="visible" value="$PARAM[visible]" default="true"/>
         <param name="left" value="$PARAM[left]" default="106"/>
         <definition>
         <control type="group">
-            <visible>$PARAM[visible]</visible>
             <include content="def_top" condition="Skin.HasSetting(homemenu.netflix)">
                 <param name="top" value="460" />
             </include>
@@ -603,7 +594,7 @@
             <visible>!Skin.HasSetting(extended.nowplaying.hidecd)</visible>
             <include content="DefDiscArtNowPlaying">
                 <param name="visible" value="Skin.HasSetting(home.video.disc.fake.bluray)" />
-                <param name="diffuse" value="diffuse/diffuse_cd.png" />
+                <param name="diffuse" value="diffuse/cd.png" />
                 <param name="discart" value="$VAR[Image_DiscArt_Video]" />
                 <param name="width" value="194" />
             </include>
@@ -630,7 +621,7 @@
                 <param name="top" value="70" />
             </include>
             <control type="image">
-                <texture colordiffuse="FF000000" border="4" background="true">common/diffuse_box.png</texture>
+                <texture colordiffuse="FF000000" border="4" background="true">diffuse/pvrinfo.png</texture>
             </control>
             <control type="videowindow">
                 <include content="def_left" condition="Skin.HasSetting(global.showborders)">
@@ -659,7 +650,7 @@
                 <visible>Player.HasVideo + !ControlGroup(301).HasFocus()</visible>
             </control>
             <control type="image">
-                <texture border="4" colordiffuse="Box2" infill="false">common/box21.png</texture>
+                <texture border="4" colordiffuse="Border" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
         </control>
@@ -668,7 +659,6 @@
     <include name="NowPlaying_Poster">
 
         <!-- Poster -->
-        <param name="visible" value="$PARAM[visible]" default="false"/>
         <param name="left" value="$PARAM[left]" default="-10"/>
         <definition>
         <control type="group">
@@ -681,45 +671,19 @@
             <include content="def_top" condition="!Skin.HasSetting(homemenu.netflix)">
                 <param name="top" value="60" />
             </include>
-            <visible>$PARAM[visible]</visible>
             <visible>Player.HasVideo + !VideoPlayer.Content(livetv) + !VideoPlayer.Content(musicvideos)</visible>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture border="10" infill="false">common/$VAR[nofocus-shadow10]</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="Fallback" diffuse="diffuse/wall.png">common/white.png</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="Fallback" border="4" background="true">common/diffuse_box.png</texture>
-            </control>
+            <include content="Layout_Image_Background">
+                <param name="diffuse" value="diffuse/wall.png" />
+            </include>
             <control type="image">
                 <left>10</left>
                 <top>10</top>
                 <right>10</right>
                 <bottom>10</bottom>
                 <aspectratio scalediffuse="false">scale</aspectratio>
-                <texture diffuse="diffuse/widgetposter_new.png" background="true" fallback="DefaultMovies.png">$VAR[PlayerPoster]</texture>
+                <texture diffuse="diffuse/wall.png" background="true" fallback="DefaultMovies.png">$VAR[PlayerPoster]</texture>
             </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
         </control>
         </definition>
     </include>
@@ -742,44 +706,19 @@
                 <param name="top" value="60" />
             </include>
             <visible>$PARAM[visible]</visible>
-            <visible>Player.HasAudio | VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)</visible>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <right>0</right>
-                <bottom>0</bottom>
-                <texture border="10" infill="false">common/$VAR[nofocus-shadow10]</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="Fallback" diffuse="diffuse/wall.png">common/white.png</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="Fallback" border="4" background="true">common/diffuse_box.png</texture>
-            </control>
+            <visible>Player.HasAudio | Player.HasVideo + [VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos)]</visible>
+            <include content="Layout_Image_Background">
+                <param name="diffuse" value="diffuse/wall.png" />
+            </include>
             <control type="image">
                 <left>10</left>
                 <top>10</top>
                 <right>10</right>
                 <bottom>10</bottom>
                 <aspectratio scalediffuse="false">keep</aspectratio>
-                <texture diffuse="diffuse/widgetposter_new.png" background="true" fallback="$PARAM[fallback_image]">$VAR[PlayerPoster]</texture>
+                <texture diffuse="diffuse/wall.png" background="true" fallback="$PARAM[fallback_image]">$VAR[PlayerPoster]</texture>
             </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
         </control>
         </definition>
     </include>

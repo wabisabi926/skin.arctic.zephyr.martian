@@ -56,8 +56,7 @@
                 <scrolltime>0</scrolltime>
                 <control type="button" id="1000">
                     <description>Buttons</description>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
             </control>
         </control>

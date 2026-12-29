@@ -54,7 +54,7 @@
                     <left>90</left>
                     <width>620</width>
                     <height>620</height>
-                    <texture diffuse="diffuse/diffuse_cd_full.png">$INFO[ListItem.Art(discart)]</texture>
+                    <texture diffuse="diffuse/cd-full.png">$INFO[ListItem.Art(discart)]</texture>
                 </control>
                 <include>View_50_SidePoster_Square</include>
             </control>
@@ -79,7 +79,7 @@
                         <scroll>true</scroll>
                         <scrollspeed>40</scrollspeed>
                         <textcolor>Dark3</textcolor>
-                        <label>$VAR[Label_FileNameAndPath]</label>
+                        <label>$INFO[ListItem.DecodedFileNameAndPath]</label>
                         <align>right</align>
                         <visible>ControlGroup(9000).HasFocus()</visible>
                         <include>Animation.FileNameAndPath</include>
@@ -315,7 +315,7 @@
                         <param name="controlid" value="52"/>
                         <param name="onclick1" value="Dialog.Close(all,force)"/>
                         <param name="onclick2" value="PlayerControl(Stop)"/>
-                        <param name="onclick3" value="PlayMedia($ESCINFO[Container($PARAM[controlid]).ListItem.FileNameAndPath()])"/>
+                        <param name="onclick3" value="PlayMedia($ESCINFO[Container(52).ListItem.FileNameAndPath])"/>
                         <param name="ContentToLoad" value="$VAR[Path_MusicInfo_Youtube]" />
                         <param name="target" value="videos" />
                         <param name="limit" value="25" />
@@ -339,7 +339,7 @@
                         <param name="visi" value="String.IsEqual(Window.Property(content),8)"/>
                         <param name="controlid" value="54"/>
                         <param name="onclick1" value="Dialog.Close(all,force)"/>
-                        <param name="onclick2" value="PlayMedia($ESCINFO[Container($PARAM[controlid]).ListItem.FileNameAndPath()])"/>
+                        <param name="onclick2" value="PlayMedia($ESCINFO[Container(54).ListItem.FileNameAndPath])"/>
                         <param name="ContentToLoad" value="$VAR[Path_MusicInfo_MoreOfArtist]" />
                     </include>
                 </control>
@@ -354,26 +354,16 @@
                     <control type="image">
                         <width>100%</width>
                         <height>100%</height>
-                        <texture colordiffuse="Box2" border="4" diffuse="diffuse/bigwiderolodex.png" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Border" border="4" diffuse="diffuse/bigwiderolodex.png" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
-                    <control type="group">
-                        <visible>Control.HasFocus(10053)</visible>
-                        <left>-7</left>
-                        <top>-7</top>
-                        <right>-7</right>
-                        <bottom>-7</bottom>
-                        <control type="image">
-                            <texture border="5" colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
-                            <animation condition="Control.HasFocus(10053)" effect="fade" end="100" start="0" time="150">Conditional</animation>
-                            <animation condition="!Control.HasFocus(10053)" effect="fade" end="0" start="100" time="100">Conditional</animation>
-                        </control>
-                        <control type="image">
-                            <texture border="5" colordiffuse="$VAR[ColorGradient]">common/gradient-box.png</texture>
-                            <animation condition="Control.HasFocus(10053)" effect="fade" end="100" start="0" time="150">Conditional</animation>
-                            <animation condition="!Control.HasFocus(10053)" effect="fade" end="0" start="100" time="100">Conditional</animation>
-                        </control>
-                    </control>
+                    <include content="Def_SelectBox">
+                        <param name="id" value="10053" />
+                        <param name="top" value="-7" />
+                        <param name="left" value="-7" />
+                        <param name="right" value="-7" />
+                        <param name="bottom" value="-7" />
+                    </include>
                     <control type="image">
                         <left>1</left>
                         <top>1</top>
@@ -605,12 +595,12 @@
                         </content>
                     </control>
                     <control type="image">
-                        <right>40</right>
-                        <bottom>40</bottom>
-                        <width>50</width>
-                        <height>50</height>
+                        <right>10</right>
+                        <bottom>10</bottom>
+                        <width>100</width>
+                        <height>100</height>
                         <aspectratio>keep</aspectratio>
-                        <texture colordiffuse="88ffffff">common/lupe.png</texture>
+                        <texture colordiffuse="PanelWhite90">special://skin/extras/icons/search.png</texture>
                         <visible>Control.HasFocus(10053)</visible>
                         <visible>Integer.IsGreater(Container(53).NumItems,0)</visible>
                         <include>Animation.DelayFadeIn</include>
@@ -768,11 +758,8 @@
             <animation effect="fade" end="100" start="20" time="200" tween="sine" easing="in">Visible</animation>
             <animation effect="fade" end="0" start="100" time="200" tween="sine" easing="in">Hidden</animation>
             <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <width>1920</width>
-                <height>1080</height>
-                <texture>common/black.png</texture>
+                <include>Dimensions_Fullscreen</include>
+                <texture colordiffuse="ff000000">common/white.png</texture>
             </control>
             <control type="image">
                 <height>1080</height>

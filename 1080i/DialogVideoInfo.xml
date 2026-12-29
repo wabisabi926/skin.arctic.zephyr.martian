@@ -104,7 +104,7 @@
                         <left>90</left>
                         <width>405</width>
                         <height>405</height>
-                        <texture diffuse="diffuse/diffuse_cd_full.png">$INFO[ListItem.Art(discart)]</texture>
+                        <texture diffuse="diffuse/cd-full.png">$INFO[ListItem.Art(discart)]</texture>
                     </control>
                 </control>
                 <control type="group">
@@ -152,7 +152,7 @@
                         <scroll>true</scroll>
                         <scrollspeed>40</scrollspeed>
                         <textcolor>Dark3</textcolor>
-                        <label>$VAR[Label_FileNameAndPath]</label>
+                        <label>$INFO[ListItem.DecodedFileNameAndPath]</label>
                         <align>right</align>
                         <visible>ControlGroup(9000).HasFocus()</visible>
                         <visible>$EXP[IsVideoInfo]</visible>
@@ -275,25 +275,16 @@
                     <control type="image">
                         <width>100%</width>
                         <height>100%</height>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
-                    <control type="group">
-                        <left>-7</left>
-                        <top>-7</top>
-                        <right>-7</right>
-                        <bottom>-7</bottom>
-                        <control type="image">
-                            <texture border="5" colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
-                            <animation condition="Control.HasFocus(10055)" effect="fade" end="100" start="0" time="150">Conditional</animation>
-                            <animation condition="!Control.HasFocus(10055)" effect="fade" end="0" start="100" time="100">Conditional</animation>
-                        </control>
-                        <control type="image">
-                            <texture border="5" colordiffuse="$VAR[ColorGradient]">common/gradient-box-wide.png</texture>
-                            <animation condition="Control.HasFocus(10055)" effect="fade" end="100" start="0" time="150">Conditional</animation>
-                            <animation condition="!Control.HasFocus(10055)" effect="fade" end="0" start="100" time="100">Conditional</animation>
-                        </control>
-                    </control>
+		            <include content="Def_SelectBox">
+		                <param name="id" value="10055" />
+		                <param name="top" value="-7" />
+		                <param name="left" value="-7" />
+		                <param name="right" value="-7" />
+		                <param name="bottom" value="-7" />
+		            </include>
                     <control type="image">
                         <left>1</left>
                         <top>1</top>
@@ -435,12 +426,12 @@
                         <content>$VAR[Path_VideoInfo_OnlineFanart]</content>
                     </control>
                     <control type="image">
-                        <right>40</right>
-                        <bottom>40</bottom>
-                        <width>50</width>
-                        <height>50</height>
+                        <right>10</right>
+                        <bottom>10</bottom>
+                        <width>100</width>
+                        <height>100</height>
                         <aspectratio>keep</aspectratio>
-                        <texture colordiffuse="88ffffff">common/lupe.png</texture>
+                        <texture colordiffuse="PanelWhite90">special://skin/extras/icons/search.png</texture>
                         <visible>Control.HasFocus(10055)</visible>
                         <include>Animation.DelayFadeIn</include>
                     </control>
@@ -458,25 +449,16 @@
                     <control type="image">
                         <height>100%</height>
                         <width>100%</width>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
-                    <control type="group">
-                        <top>-7</top>
-                        <left>-7</left>
-                        <right>-7</right>    
-                        <bottom>-7</bottom>
-                        <control type="image">
-                            <texture border="5" colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
-                            <animation condition="Control.HasFocus(7011)" effect="fade" end="100" start="0" time="150">Conditional</animation>
-                            <animation condition="!Control.HasFocus(7011)" effect="fade" end="0" start="100" time="100">Conditional</animation>
-                        </control>
-                        <control type="image">
-                            <texture border="5" colordiffuse="$VAR[ColorGradient]">common/gradient-box-wide.png</texture>
-                            <animation condition="Control.HasFocus(7011)" effect="fade" end="100" start="0" time="150">Conditional</animation>
-                            <animation condition="!Control.HasFocus(7011)" effect="fade" end="0" start="100" time="100">Conditional</animation>
-                        </control>
-                    </control>
+                    <include content="Def_SelectBox">
+                        <param name="id" value="7011" />
+                        <param name="top" value="-7" />
+                        <param name="left" value="-7" />
+                        <param name="right" value="-7" />
+                        <param name="bottom" value="-7" />
+                    </include>
                     <control type="group">
                         <top>1</top>
                         <left>1</left>
@@ -1130,7 +1112,7 @@
                     </include>
 
                     <!-- Youtube -->
-                    <include content="DialogInfo_List_Square">
+                    <include content="DialogInfo_List_Square" condition="!Window.IsVisible(1190)">
                         <param name="alignleft" value="450"/>
                         <param name="arrowleft" value="-748"/>
                         <param name="arrowright" value="384"/>
@@ -1138,7 +1120,20 @@
                         <param name="visi" value="String.IsEqual(Window.Property(content),4)"/>
                         <param name="controlid" value="54"/>
                         <param name="onclick1" value="Dialog.Close(all,force)"/>
-                        <param name="onclick2" value="PlayMedia($ESCINFO[Container($PARAM[controlid]).ListItem.FileNameAndPath()])"/>
+                        <param name="onclick2" value="PlayMedia($ESCINFO[Container(54).ListItem.FileNameAndPath])"/>
+                        <param name="ContentToLoad" value="$VAR[Path_VideoInfo_Youtube]" />
+                        <param name="target" value="videos" />
+                        <param name="limit" value="25" />
+                        <param name="sortby" value="file" />
+                    </include>
+                    <include content="DialogInfo_List_Square" condition="Window.IsVisible(1190)">
+                        <param name="alignleft" value="450"/>
+                        <param name="arrowleft" value="-748"/>
+                        <param name="arrowright" value="384"/>
+                        <param name="fallbackpicture" value="DefaultVideo.png"/>
+                        <param name="visi" value="String.IsEqual(Window.Property(content),4)"/>
+                        <param name="controlid" value="54"/>
+                        <param name="onclick1">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"playmedia=$INFO[Container(54).ListItem.FileNameAndPath]")</param>
                         <param name="ContentToLoad" value="$VAR[Path_VideoInfo_Youtube]" />
                         <param name="target" value="videos" />
                         <param name="limit" value="25" />
@@ -1230,11 +1225,8 @@
             <animation effect="fade" end="100" start="20" time="200" tween="sine" easing="in" condition="Control.HasFocus(160)">Conditional</animation>
             <animation effect="fade" end="0" start="100" time="200" tween="sine" easing="in" condition="!Control.HasFocus(160)">Hidden</animation>
             <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <width>1920</width>
-                <height>1080</height>
-                <texture>common/black.png</texture>
+                <include>Dimensions_Fullscreen</include>
+                <texture colordiffuse="ff000000">common/white.png</texture>
             </control>
             <control type="image">
                 <height>1080</height>

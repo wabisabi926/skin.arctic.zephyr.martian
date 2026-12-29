@@ -33,7 +33,7 @@
                     <width>100%</width>
                     <height>1</height>
                     <top>239</top>
-                    <texture flipy="true" colordiffuse="BoxHomerow">common/sch2.png</texture>
+                    <texture flipy="true" colordiffuse="BorderHomerow">common/sch2.png</texture>
                     <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
             </control>
@@ -79,7 +79,7 @@
                 <top>7</top>
                 <right>7</right>
                 <bottom>7</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/box21.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <control type="group">
@@ -160,7 +160,7 @@
                 <top>7</top>
                 <right>7</right>
                 <bottom>7</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/box21.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <control type="group">
@@ -229,7 +229,7 @@
                 <right>8</right>
                 <height>85</height>
                 <bottom>0</bottom>
-                <texture colordiffuse="BoxNotification" border="4" background="true" infill="false">common/box21.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <control type="image">
@@ -350,7 +350,7 @@
                 <top>7</top>
                 <width>435</width>
                 <height>102</height>
-                <texture colordiffuse="BoxNotification" border="4" infill="false">common/box21.png</texture>
+                <texture colordiffuse="BorderNotification" border="4" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
             <include>BusySpinner</include>
@@ -393,14 +393,6 @@
                     <texture border="10">common/shadow-5.png</texture>
                 </control>
                 <control type="image">
-                    <left>4</left>
-                    <right>9</right>
-                    <top>4</top>
-                    <height>326</height>
-                    <texture colordiffuse="BoxWidget" border="5" infill="false">common/box21.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
-                <control type="image">
                     <top>5</top>
                     <left>5</left>
                     <right>10</right>
@@ -415,7 +407,15 @@
                     <height>324</height>
                     <fadetime>PosterFanartFadetime</fadetime>
                     <aspectratio scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/widgetposter.png" fallback="DefaultAddonNone.png">$VAR[WidgetImage]</texture>
+                    <texture diffuse="diffuse/widgetposter-left.png" fallback="DefaultAddonNone.png">$VAR[WidgetImage]</texture>
+                </control>
+                <control type="image">
+                    <left>5</left>
+                    <right>10</right>
+                    <top>5</top>
+                    <height>324</height>
+                    <texture colordiffuse="Border" border="4">common/border.png</texture>
+                    <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="group">
                     <control type="label">
@@ -497,14 +497,6 @@
                     <texture border="10">common/shadow-5.png</texture>
                 </control>
                 <control type="image">
-                    <left>4</left>
-                    <right>9</right>
-                    <top>4</top>
-                    <height>326</height>
-                    <texture colordiffuse="BoxWidget" border="5" infill="false">common/box21.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
-                <control type="image">
                     <top>5</top>
                     <left>5</left>
                     <right>10</right>
@@ -519,7 +511,15 @@
                     <height>324</height>
                     <fadetime>PosterFanartFadetime</fadetime>
                     <aspectratio scalediffuse="false">keep</aspectratio>
-                    <texture diffuse="diffuse/widgetposter.png" fallback="DefaultAddonNone.png">$VAR[WidgetImage]</texture>
+                    <texture diffuse="diffuse/widgetposter-left.png" fallback="DefaultAddonNone.png">$VAR[WidgetImage]</texture>
+                </control>
+                <control type="image">
+                    <left>5</left>
+                    <right>10</right>
+                    <top>5</top>
+                    <height>324</height>
+                    <texture colordiffuse="Border" border="4">common/border.png</texture>
+                    <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="group">
                     <control type="label">
@@ -602,14 +602,6 @@
                     <texture border="10">common/shadow-5.png</texture>
                 </control>
                 <control type="image">
-                    <left>4</left>
-                    <right>9</right>
-                    <top>4</top>
-                    <height>326</height>
-                    <texture colordiffuse="BoxWidget" border="5" infill="false">common/box21.png</texture>
-                    <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
-                <control type="image">
                     <top>5</top>
                     <left>5</left>
                     <right>10</right>
@@ -624,7 +616,15 @@
                     <height>324</height>
                     <fadetime>PosterFanartFadetime</fadetime>
                     <aspectratio scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="diffuse/widgetposter.png" fallback="DefaultAddonNone.png">$VAR[WidgetThumbImageFeatured]</texture>
+                    <texture diffuse="diffuse/widgetposter-left.png" fallback="DefaultAddonNone.png">$VAR[WidgetThumbImageFeatured]</texture>
+                </control>
+                <control type="image">
+                    <left>5</left>
+                    <right>10</right>
+                    <top>5</top>
+                    <height>324</height>
+                    <texture colordiffuse="Border" border="4">common/border.png</texture>
+                    <visible>Skin.HasSetting(global.showborders)</visible>
                 </control>
                 <control type="group">
                     <control type="label">
@@ -723,7 +723,7 @@
                         <width>100%</width>
                         <height>1</height>
                         <bottom>220</bottom>
-                        <texture flipy="true" colordiffuse="BoxHomerow">common/sch2.png</texture>
+                        <texture flipy="true" colordiffuse="BorderHomerow">common/sch2.png</texture>
                     </control>
                 </control>
             </control>
@@ -961,7 +961,6 @@
                 <itemlayout height="80">
                     <control type="label">
                         <aligny>center</aligny>
-                        <align>left</align>
                         <left>30</left>
                         <width>290</width>
                         <centertop>50%</centertop>
@@ -991,7 +990,6 @@
                     </control>
                     <control type="label">
                         <aligny>center</aligny>
-                        <align>left</align>
                         <left>30</left>
                         <width>290</width>
                         <centertop>50%</centertop>
@@ -1061,61 +1059,40 @@
                     </control>
                 </itemlayout>
                 <focusedlayout width="222" height="96">
-                    <control type="group">
-                        <visible>Skin.HasSetting(homemenu.hide.underline)</visible>
-                        <control type="label">
-                            <align>center</align>
-                            <width>90%</width>
-                            <centertop>50%</centertop>
-                            <centerleft>45.7%</centerleft>
-                            <textcolor>Dark1</textcolor>
-                            <font>HomeIcon</font>
-                            <label>$INFO[ListItem.Label]</label>
-                        </control>
-                        <control type="image">
-                            <top>12</top>
-                            <centerleft>45.7%</centerleft>
-                            <include>arrowdimensions</include>
-                            <texture colordiffuse="Dark3" flipy="true">common/arrow-small.png</texture>
-                            <animation effect="fade" end="100" start="0" delay="300" time="400" reversible="false">Focus</animation>
-                        </control>
+                    <control type="label">
+                        <align>center</align>
+                        <width>90%</width>
+                        <centertop>50%</centertop>
+                        <centerleft>45.7%</centerleft>
+                        <textcolor>Dark1</textcolor>
+                        <font>HomeIcon</font>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="image">
+                        <top>8</top>
+                        <centerleft>45.7%</centerleft>
+                        <include>arrowdimensions</include>
+                        <texture colordiffuse="Dark3" flipy="true">common/arrow-small.png</texture>
+                        <animation effect="fade" end="100" start="0" delay="300" time="400" reversible="false">Focus</animation>
                     </control>
                     <control type="group">
                         <visible>!Skin.HasSetting(homemenu.hide.underline)</visible>
-                        <control type="label">
-                            <align>center</align>
-                            <width>90%</width>
-                            <centertop>50%</centertop>
+                        <visible>Control.HasFocus(302)</visible>
+                        <include>Animation.FadeIn</include>
+                        <include>Animation.FadeOut</include>
+                        <control type="image">
+                            <top>78</top>
                             <centerleft>45.7%</centerleft>
-                            <textcolor>Dark1</textcolor>
-                            <font>HomeIcon</font>
-                            <label>$INFO[ListItem.Label]</label>
-                        </control>
-                        <control type="group">
-                            <visible>Control.HasFocus(302)</visible>
-                            <include>Animation.FadeIn</include>
-                            <include>Animation.FadeOut</include>
-                            <control type="image">
-                                <top>76</top>
-                                <centerleft>45.7%</centerleft>
-                                <width>90%</width>
-                                <height>4</height>
-                                <texture colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
-                            </control>
-                            <control type="image">
-                                <top>76</top>
-                                <centerleft>45.7%</centerleft>
-                                <width>90%</width>
-                                <height>4</height>
-                                <texture colordiffuse="$VAR[ColorGradient]">common/gradient-box.png</texture>
-                            </control>
+                            <width>90%</width>
+                            <height>4</height>
+                            <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
                         </control>
                         <control type="image">
-                            <top>12</top>
+                            <top>78</top>
                             <centerleft>45.7%</centerleft>
-                            <include>arrowdimensions</include>
-                            <texture colordiffuse="Dark3" flipy="true">common/arrow-small.png</texture>
-                            <animation effect="fade" end="100" start="0" delay="300" time="400" reversible="false">Focus</animation>
+                            <width>90%</width>
+                            <height>4</height>
+                            <texture colordiffuse="$VAR[ColorGradient]">common/gradient-box.png</texture>
                         </control>
                     </control>
                 </focusedlayout>
@@ -1190,7 +1167,7 @@
                 <top>10</top>
                 <right>10</right>
                 <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
+                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
             </control>
         </control>		
@@ -1237,7 +1214,7 @@
                         <width>100%</width>
                         <height>1</height>
                         <bottom>220</bottom>
-                        <texture flipy="true" colordiffuse="BoxHomerow">common/sch2.png</texture>
+                        <texture flipy="true" colordiffuse="BorderHomerow">common/sch2.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </control>
@@ -1498,8 +1475,8 @@
     </include>
 
     <include name="HomeContentNoIcon">
-        <centertop>967</centertop>
-        <height>116</height>
+        <centertop>970</centertop>
+        <height>122</height>
         <animation type="Conditional" condition="!Control.HasFocus(302) + Skin.HasSetting(home.submenu2)" reversible="false">
             <effect type="fade" start="0" end="100" time="150" tween="sine" easing="in" delay="150" />
             <effect type="slide" start="0,30" end="0,0" time="200" tween="sine" easing="out" delay="150" />
@@ -1521,7 +1498,6 @@
         </itemlayout>
         <focusedlayout width="222" height="116">
             <control type="group">
-                <visible>Skin.HasSetting(homemenu.hide.underline)</visible>
                 <animation effect="fade" start="100" end="50" delay="0" time="150" condition="!Control.HasFocus(300) + !Control.HasFocus(302)">Conditional</animation>
                 <control type="label">
                     <align>center</align>
@@ -1533,7 +1509,10 @@
                     <label>$INFO[ListItem.Label]</label>
                 </control>
                 <control type="image">
-                    <top>83</top>
+                    <include content="def_top" condition="Skin.HasSetting(homemenu.hide.underline)">
+                        <param name="top" value="83" />
+                    </include>
+                    <top>107</top>
                     <centerleft>45.7%</centerleft>
                     <include>arrowdimensions</include>
                     <texture colordiffuse="Dark3">common/arrow-small.png</texture>
@@ -1541,44 +1520,24 @@
                     <visible>Integer.IsGreater(Container(302).NumItems,0)</visible>
                     <animation effect="fade" end="100" start="0" delay="300" time="400" reversible="false">Focus</animation>
                 </control>
+	            <control type="group">
+	                <visible>!Skin.HasSetting(homemenu.hide.underline)</visible>
+	                <control type="image">
+	                    <top>90</top>
+	                    <centerleft>45.7%</centerleft>
+	                    <width>90%</width>
+	                    <height>4</height>
+	                    <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
+	                </control>
+	                <control type="image">
+	                    <top>90</top>
+	                    <centerleft>45.7%</centerleft>
+	                    <width>90%</width>
+	                    <height>4</height>
+	                    <texture colordiffuse="$VAR[ColorGradient]">common/gradient-box.png</texture>
+	                </control>
+	            </control>
             </control>
-            <control type="group">
-                <visible>!Skin.HasSetting(homemenu.hide.underline)</visible>
-                <animation effect="fade" start="100" end="50" delay="0" time="150" condition="!Control.HasFocus(300) + !Control.HasFocus(302)">Conditional</animation>
-                <control type="label">
-                    <align>center</align>
-                    <centertop>50%</centertop>
-                    <width>90%</width>
-                    <centerleft>45.7%</centerleft>
-                    <textcolor>Dark1</textcolor>
-                    <font>HomeLarge</font>
-                    <label>$INFO[ListItem.Label]</label>
-                </control>
-                <control type="image">
-                    <top>102</top>
-                    <centerleft>45.7%</centerleft>
-                    <include>arrowdimensions</include>
-                    <texture colordiffuse="Dark3">common/arrow-small.png</texture>
-                    <visible>Control.HasFocus(300)</visible>
-                    <visible>Integer.IsGreater(Container(302).NumItems,0)</visible>
-                    <animation effect="fade" end="100" start="0" delay="300" time="400" reversible="false">Focus</animation>
-                </control>
-                <control type="image">
-                    <top>88</top>
-                    <centerleft>45.7%</centerleft>
-                    <width>90%</width>
-                    <height>4</height>
-                    <texture colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <top>88</top>
-                    <centerleft>45.7%</centerleft>
-                    <width>90%</width>
-                    <height>4</height>
-                    <texture colordiffuse="$VAR[ColorGradient]">common/gradient-box.png</texture>
-                </control>
-            </control>
-
             <!-- Set TMDbHelper WidgetContainer -->
             <include condition="$EXP[HomeIsMultiWidgets]">SetWidgetContainerForTMDB</include>
         </focusedlayout>
@@ -1652,7 +1611,7 @@
                         <centerleft>45.7%</centerleft>
                         <width>90%</width>
                         <height>4</height>
-                        <texture colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
+                        <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
                     </control>
                     <control type="image">
                         <bottom>40</bottom>
@@ -1719,7 +1678,7 @@
                         <centerleft>40</centerleft>
                         <width>80</width>
                         <height>4</height>
-                        <texture colordiffuse="$VAR[ColorHighlight]">common/box.png</texture>
+                        <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
                     </control>
                     <control type="image">
                         <bottom>62</bottom>
@@ -1844,20 +1803,9 @@
         <control type="group">
             <width>666</width>
             <height>100%</height>
-            <control type="image">
-                <left>0</left>
-                <top>0</top>
-                <right>0</right>
-                <bottom>0</bottom>
-                <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
-            </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture border="5" colordiffuse="Panel">common/box.png</texture>
-            </control>
+            <include content="Layout_Image_Background">
+                <param name="colordiffuse" value="Panel" />
+            </include>
             <include content="Weather_Fanart_Image">
                 <param name="FanartCode" value="$INFO[Window(Weather).Property(Daily.$PARAM[day].FanartCode)]"/>
                 <param name="bordertopbottom" value="9"/>
@@ -1906,14 +1854,7 @@
                 <textcolor>PanelWhite100</textcolor>
                 <label>$INFO[Window(Weather).Property(Daily.$PARAM[day].Outlook)]</label>
             </control>
-            <control type="image">
-                <left>10</left>
-                <top>10</top>
-                <right>10</right>
-                <bottom>10</bottom>
-                <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
-                <visible>Skin.HasSetting(global.showborders)</visible>
-            </control>
+            <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
         </control>		
 	</include>
 	
@@ -2287,7 +2228,7 @@
                         <include>skinshortcuts-template-widgets</include>
                         <include>skinshortcuts-template-global</include>
                     </control>
-                    <include>ExtendedNowPlaying</include>
+                    <include condition="Skin.HasSetting(extended.nowplaying)">ExtendedNowPlaying</include>
                 </control>
             </control>
             <control type="button" id="4567">
@@ -2332,7 +2273,7 @@
                 <include>skinshortcuts-template-widgets</include>
                 <include>skinshortcuts-template-global</include>
             </control>
-            <include>ExtendedNowPlaying</include>
+            <include condition="Skin.HasSetting(extended.nowplaying)">ExtendedNowPlaying</include>
         </control>
         <control type="button" id="4567">
             <include>HiddenButton</include>
@@ -2344,559 +2285,6 @@
             <onfocus condition="String.IsEqual(Window(Home).Property(BackToId),Window(Home).Property(LastId))">SetFocus(300)</onfocus>
             <onfocus condition="!String.IsEqual(Window(Home).Property(BackToId),Window(Home).Property(LastId)) + !String.IsEmpty(Window(Home).Property(BackToId))">SetFocus($INFO[Window(Home).Property(LastId)])</onfocus>
             <onfocus condition="String.IsEmpty(Window(Home).Property(BackToId))">SetFocus(300)</onfocus>
-        </control>
-    </include>
-
-    <include name="HomeWidgetsFullscreenInfo">
-        <param name="id" value="$PARAM[id]"/>
-        <definition>
-            <control type="group">
-                <animation effect="slide" start="0" end="0,385" time="0" condition="$PARAM[isfullscreenlayout]">Conditional</animation>
-                <animation effect="slide" start="0" end="0,-40" time="0" condition="!Skin.HasSetting(homemenu.clean.flix) + Skin.HasSetting(show.reflections)">Conditional</animation>
-                <animation effect="fade" start="100" end="0" time="150" condition="!ControlGroup(301).HasFocus() + Skin.HasSetting(home.hide.netflix.plot) + Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(homemenu.clean.flix)">Conditional</animation>
-                <include condition="!Skin.HasSetting(widgets.fade)">Animation.Vertical.Widgets.Label</include>
-                <control type="grouplist">
-                    <left>SidePad</left>
-                    <include content="def_width" condition="Skin.HasSetting(homemenu.netflix)">
-                        <param name="width" value="NetflixPlotWidth" />
-                    </include>
-                    <include content="def_width" condition="!Skin.HasSetting(homemenu.netflix)">
-                        <param name="width" value="1270" />
-                    </include>
-                    <orientation>vertical</orientation>
-                    <include content="def_top" condition="Skin.HasSetting(homemenu.clean.flix)">
-                        <param name="top" value="-315" />
-                    </include>
-                    <include content="def_top" condition="Skin.HasSetting(homemenu.netflix)">
-                        <param name="top" value="-735" />
-                    </include>
-                    <include content="def_top" condition="!Skin.HasSetting(homemenu.netflix)">
-                        <param name="top" value="-360" />
-                    </include>
-                    <itemgap>17</itemgap>
-                    <usecontrolcoords>true</usecontrolcoords>
-                    <include content="MultiWidgetsHeader">
-                        <param name="id" value="$PARAM[id]"/>
-                    </include>
-                    <include condition="Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(home.netflix.clearlogo) | Skin.HasSetting(homemenu.clean.flix)">IntentButton</include>
-                    <include content="MultiWidgetsPlotLabel" condition="Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(homemenu.clean.flix)">
-                        <param name="id" value="$PARAM[id]"/>
-                        <param name="plotmaxheight" value="170"/>
-                    </include>
-                    <include content="MultiWidgetsPlotLabel" condition="!Skin.HasSetting(homemenu.netflix) + !Skin.HasSetting(homemenu.clean.flix)">
-                        <param name="id" value="$PARAM[id]"/>
-                        <param name="plotmaxheight" value="202"/>
-                    </include>
-                    <include content="MultiWidgetsPlotLabel" condition="Skin.HasSetting(homemenu.clean.flix)">
-                        <param name="id" value="$PARAM[id]"/>
-                        <param name="plotmaxheight" value="72"/>
-                    </include>
-                    <include content="MultiWidgetsSubLabel">
-                        <param name="id" value="$PARAM[id]"/>
-                        <param name="infoid" value="$PARAM[infoid]" />
-                    </include>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="HomeWidgetsWeatherInfo">
-        <include content="def_top" condition="Skin.HasSetting(homemenu.clean.flix)">
-            <param name="top" value="-413" />
-        </include>
-        <include content="def_top" condition="Skin.HasSetting(homemenu.netflix)">
-            <param name="top" value="-735" />
-        </include>
-        <include content="def_top" condition="!Skin.HasSetting(homemenu.netflix)">
-            <param name="top" value="-360" />
-        </include>
-        <left>SidePad</left>
-        <include content="Widget_Weather_Info">
-            <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]"/>            
-        </include>
-    </include>
-
-    <include name="HomeWidgetsSysteminfo">
-        <param name="issettingslayout" value="$PARAM[issettingslayout]" default="false"/>
-        <param name="id" value="$PARAM[id]"/>        
-        <definition>
-        <include content="def_top" condition="Skin.HasSetting(homemenu.clean.flix)">
-            <param name="top" value="-404" />
-        </include>
-        <include content="def_top" condition="Skin.HasSetting(homemenu.netflix)">
-            <param name="top" value="-735" />
-        </include>
-        <include content="def_top" condition="!Skin.HasSetting(homemenu.netflix)">
-            <param name="top" value="-360" />
-        </include>
-        <left>SidePad</left>
-        <include condition="!$PARAM[issettingslayout]" content="Widget_System_Info">
-            <param name="id" value="$PARAM[id]"/>
-            <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]"/>
-        </include>
-        <include condition="$PARAM[issettingslayout]" content="Widget_Settings_Info">
-            <param name="id" value="$PARAM[id]"/>
-            <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]"/>
-        </include>
-        </definition>
-    </include>
-
-    <include name="HomeClearArt">
-        <top>-232</top>
-        <width>400</width>
-        <right>SidePad</right>
-        <animation effect="slide" start="0" end="0,-40" time="0" condition="Skin.HasSetting(show.reflections)">Conditional</animation>
-
-        <!-- Artists -->
-        <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
-                <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
-            </include>
-            <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearart)]</texture>
-            <visible>String.IsEqual(Container($PARAM[id]).ListItem.DBType,artist)</visible>
-        </control>
-
-        <!-- Albums and Songs -->
-        <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
-                <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
-            </include>
-            <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(artist.clearart)]</texture>
-            <visible>String.IsEqual(Container($PARAM[id]).ListItem.DBType,album) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,song)</visible>
-        </control>
-
-        <!-- PVR -->
-        <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
-                <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
-            </include>
-            <texture background="true">$INFO[Window(Home).Property(TMDbHelper.ListItem.clearart)]</texture>
-            <visible>String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://channels/tv) | String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://recordings/tv) | String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://timers/tv)</visible>
-        </control>
-
-        <!-- All Other -->
-        <control type="image" description="clearart">
-            <include content="ClearArtHomeImageContainer">
-                <param name="isfullscreenlayout" value="$PARAM[isfullscreenlayout]" />
-            </include>
-            <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearart)]</texture>
-            <visible>!String.IsEqual(Container($PARAM[id]).ListItem.DBType,artist) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,album) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,song) + ![String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://channels/tv) | String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://recordings/tv) | String.StartsWith(Container($PARAM[id]).ListItem.FolderPath,pvr://timers/tv)]</visible>
-        </control>
-    </include>
-
-    <include name="IndicatorCleanHome">
-        <!-- Is Playing -->
-        <control type="grouplist">
-            <visible>Container($PARAM[id]).ListItem.IsPlaying + !Skin.HasSetting(hide.markers.isplaying)</visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#62811;[/COLOR]</label>
-            </control>
-        </control>
-
-        <!-- Resumable -->
-        <control type="grouplist">
-            <visible>[!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)] + !Skin.HasSetting(hide.markers.inprogress)
-              + [![
-                    [Container($PARAM[id]).ListItem.HasVideoVersions + !Skin.HasSetting(hide.markers.versions)]
-                  | [Container($PARAM[id]).ListItem.HasVideoExtras + !Skin.HasSetting(hide.markers.extras)]
-                  ]
-                  | [Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                  | String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-                ]
-              + [Container($PARAM[id]).ListItem.IsResumable
-                | String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
-                + [
-                    [!String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),Container($PARAM[id]).ListItem.Property(TotalEpisodes)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),0) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodes))] 
-                    | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),100)
-                    | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),100)
-                  ]
-                ]
-            </visible>
-            <orientation>horizontal</orientation>
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#62597;[/COLOR]</label>
-                <visible>Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),66) | Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,66) | Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedProgress),66)</visible>
-            </control>
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#62596;[/COLOR]</label>
-                <visible>Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),66) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),33) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.PercentPlayed,66) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,33) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),66) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedProgress),33)</visible>
-            </control>
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#62595;[/COLOR]</label>
-                <visible>Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),33) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.PercentPlayed,33) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0) | Integer.IsLessOrEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),33) + Integer.IsGreater(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) | Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + Integer.IsEqual(Container($PARAM[id]).ListItem.PercentPlayed,0) + Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0)</visible>
-            </control>
-        </control>
-        
-        <!-- Watched -->
-        <control type="grouplist">
-            <visible>[!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)] + !Container($PARAM[id]).ListItem.IsResumable + !Skin.HasSetting(hide.markers.watched)
-              + [![
-                    [Container($PARAM[id]).ListItem.HasVideoVersions + !Skin.HasSetting(hide.markers.versions)]
-                  | [Container($PARAM[id]).ListItem.HasVideoExtras + !Skin.HasSetting(hide.markers.extras)]
-                  ]
-                  | [Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                  | String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-                ]
-              + [
-                  String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
-                  | Integer.IsGreater(Container($PARAM[id]).ListItem.PlayCount,0)
-                  + [ String.IsEqual(ListItem.DBType,movie)
-                    | String.IsEqual(ListItem.DBType,tvshow)
-                    | String.IsEqual(ListItem.DBType,season)
-                    | String.IsEqual(ListItem.DBType,episode)
-                    | String.IsEqual(ListItem.DBType,set)
-                    | String.IsEqual(ListItem.DBType,musicvideo)
-                    | String.IsEqual(ListItem.DBType,video)]
-              ] + 
-                ![String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
-                   + [
-                       [!String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),Container($PARAM[id]).ListItem.Property(TotalEpisodes)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),0) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodes))] 
-                       | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),100)
-                       | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),100)
-                   ]
-              ]
-            </visible>
-            <orientation>horizontal</orientation>
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=WatchedProgress]&#62078;[/COLOR]</label>
-            </control>
-        </control>
-        
-        <!-- New -->
-        <control type="grouplist">
-            <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.DBID) + [!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)] + !Container($PARAM[id]).ListItem.IsResumable + !Skin.HasSetting(hide.markers.newcontent)
-              + [![
-                    [Container($PARAM[id]).ListItem.HasVideoVersions + !Skin.HasSetting(hide.markers.versions)]
-                  | [Container($PARAM[id]).ListItem.HasVideoExtras + !Skin.HasSetting(hide.markers.extras)]
-                  ]
-                  | [Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                  | String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-                ]
-              + [
-                  String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayUnwatched.png)
-                  | Integer.IsEqual(Container($PARAM[id]).ListItem.PlayCount,0)
-                  + [ String.IsEqual(ListItem.DBType,movie)
-                    | String.IsEqual(ListItem.DBType,tvshow)
-                    | String.IsEqual(ListItem.DBType,season)
-                    | String.IsEqual(ListItem.DBType,episode)
-                    | String.IsEqual(ListItem.DBType,set)
-                    | String.IsEqual(ListItem.DBType,musicvideo)
-                    | String.IsEqual(ListItem.DBType,video)]
-              ] + 
-                ![String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
-                   + [
-                       [!String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),Container($PARAM[id]).ListItem.Property(TotalEpisodes)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),0) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodes))] 
-                       | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),100)
-                       | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),100)
-                   ]
-              ] + [
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,movie)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestMovie.1.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.1.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.2.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.2.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.3.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.3.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.4.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.4.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.5.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.5.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.6.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.6.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.7.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.7.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.8.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.8.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.9.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.9.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.10.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.10.Year),Container($PARAM[id]).ListItem.Year)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestEpisode.1.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.2.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.3.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.4.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.5.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.6.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.7.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.8.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.9.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.10.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,episode)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestEpisode.1.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.1.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.1.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.2.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.2.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.2.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.3.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.3.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.3.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.4.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.4.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.4.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.5.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.5.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.5.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.6.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.6.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.6.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.7.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.7.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.7.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.8.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.8.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.8.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.9.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.9.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.9.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.10.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.10.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.10.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,musicvideo)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestMusicVideo.1.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.1.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.1.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.2.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.2.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.2.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.3.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.3.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.3.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.4.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.4.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.4.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.5.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.5.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.5.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.6.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.6.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.6.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.7.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.7.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.7.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.8.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.8.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.8.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.9.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.9.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.9.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.10.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.10.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.10.Artist),Container($PARAM[id]).ListItem.Artist)
-                  ]
-              ]
-            </visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=$VAR[ColorHighlight]]&#62079;[/COLOR]</label>
-            </control>
-        </control>
-
-        <!-- Versions -->
-        <control type="grouplist">
-            <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.DBID) + Container($PARAM[id]).ListItem.HasVideoVersions + !Skin.HasSetting(hide.markers.versions)
-                + [!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)]
-                + ![Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                + !String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-            </visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#63341;[/COLOR]</label>
-            </control>
-        </control>
-
-        <!-- Extras -->
-        <control type="grouplist">
-            <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.DBID) + Container($PARAM[id]).ListItem.HasVideoExtras + !Skin.HasSetting(hide.markers.extras)
-                + [!Container($PARAM[id]).ListItem.HasVideoVersions | Skin.HasSetting(hide.markers.versions)]
-                + [!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)]
-                + ![Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                + !String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-            </visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#61754;[/COLOR]</label>
-            </control>
-        </control>
-
-        <!-- Library -->
-        <control type="grouplist">
-            <visible>[!String.IsEmpty(Container($PARAM[id]).ListItem.DBID) | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(DBID))] + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(Item.Info)) + !Skin.HasSetting(hide.markers.library)
-              + [![
-                    [Container($PARAM[id]).ListItem.HasVideoVersions + !Skin.HasSetting(hide.markers.versions)]
-                  | [Container($PARAM[id]).ListItem.HasVideoExtras + !Skin.HasSetting(hide.markers.extras)]
-                  ]
-                  | [Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                  | String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-                ]
-                + [!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)]
-                + [Skin.HasSetting(hide.markers.watched) | ![String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(Container($PARAM[id]).ListItem.PlayCount,0)]]
-                + [Skin.HasSetting(hide.markers.inprogress) | ![Container($PARAM[id]).ListItem.IsResumable |
-                    [
-                      String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
-                      + [
-                          [!String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),Container($PARAM[id]).ListItem.Property(TotalEpisodes)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),0) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodes))] 
-                          | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),100)
-                          | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),100)
-                        ]
-                    ]
-                ]]            
-              + [Skin.HasSetting(hide.markers.newcontent) | ![
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,movie)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestMovie.1.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.1.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.2.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.2.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.3.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.3.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.4.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.4.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.5.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.5.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.6.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.6.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.7.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.7.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.8.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.8.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.9.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.9.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.10.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.10.Year),Container($PARAM[id]).ListItem.Year)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestEpisode.1.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.2.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.3.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.4.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.5.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.6.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.7.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.8.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.9.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.10.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,episode)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestEpisode.1.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.1.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.1.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.2.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.2.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.2.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.3.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.3.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.3.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.4.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.4.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.4.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.5.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.5.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.5.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.6.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.6.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.6.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.7.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.7.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.7.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.8.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.8.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.8.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.9.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.9.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.9.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.10.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.10.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.10.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                  ]
-              ]]
-            </visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#62698;[/COLOR]</label>
-            </control>
-        </control>
-
-        <!-- Collection -->
-        <control type="grouplist">
-            <visible>Container($PARAM[id]).ListItem.IsCollection + !Skin.HasSetting(hide.markers.collection)
-                + [String.IsEmpty(Container($PARAM[id]).ListItem.DBID) + String.IsEmpty(Container($PARAM[id]).ListItem.Property(DBID)) | String.IsEmpty(Container($PARAM[id]).ListItem.Property(Item.Info)) | Skin.HasSetting(hide.markers.library)]
-                + [Skin.HasSetting(hide.markers.watched) | ![String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(Container($PARAM[id]).ListItem.PlayCount,0)]]
-                + [Skin.HasSetting(hide.markers.inprogress) | !Container($PARAM[id]).ListItem.IsResumable]
-            </visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#59649;[/COLOR]</label>
-            </control>
-        </control>
-
-        <!-- Unwatched -->
-        <control type="grouplist">
-            <visible>Skin.HasSetting(markers.unwatched) + String.IsEmpty(Container($PARAM[id]).ListItem.DBID) + String.IsEmpty(Container($PARAM[id]).ListItem.Property(DBID)) + !Container($PARAM[id]).ListItem.IsResumable
-              + [!Container($PARAM[id]).ListItem.IsPlaying | Skin.HasSetting(hide.markers.isplaying)]               
-              + [![
-                    [Container($PARAM[id]).ListItem.HasVideoVersions + !Skin.HasSetting(hide.markers.versions)]
-                  | [Container($PARAM[id]).ListItem.HasVideoExtras + !Skin.HasSetting(hide.markers.extras)]
-                  ]
-                  | [Container($PARAM[id]).Content(videoversions) | Container($PARAM[id]).Content(videoassets) | Container($PARAM[id]).Content(videoextras)]
-                  | String.StartsWith(Container($PARAM[id]).FolderPath,videodb://movies/videoversions/)
-                ]
-              + [String.IsEmpty(Container($PARAM[id]).ListItem.Property(Item.Info)) | Skin.HasSetting(hide.markers.library)]
-              + [!Container($PARAM[id]).ListItem.IsCollection | Skin.HasSetting(hide.markers.collection)]
-              + [
-                  String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayUnwatched.png)
-                  | Integer.IsEqual(Container($PARAM[id]).ListItem.PlayCount,0)
-                  + [ String.IsEqual(ListItem.DBType,movie)
-                    | String.IsEqual(ListItem.DBType,tvshow)
-                    | String.IsEqual(ListItem.DBType,season)
-                    | String.IsEqual(ListItem.DBType,episode)
-                    | String.IsEqual(ListItem.DBType,set)
-                    | String.IsEqual(ListItem.DBType,musicvideo)
-                    | String.IsEqual(ListItem.DBType,video)]
-              ] + 
-                ![String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Overlay,OverlayWatched.png)
-                   + [
-                       [!String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),Container($PARAM[id]).ListItem.Property(TotalEpisodes)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodes),0) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodes))] 
-                       | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedEpisodePercent),100)
-                       | !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),100)
-                   ]
-              ] + ![
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,movie)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestMovie.1.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.1.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.2.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.2.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.3.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.3.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.4.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.4.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.5.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.5.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.6.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.6.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.7.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.7.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.8.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.8.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.9.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.9.Year),Container($PARAM[id]).ListItem.Year)
-                    | String.IsEqual(Window(Home).Property(LatestMovie.10.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMovie.10.Year),Container($PARAM[id]).ListItem.Year)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,tvshow)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestEpisode.1.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.2.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.3.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.4.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.5.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.6.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.7.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.8.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.9.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.10.ShowTitle),Container($PARAM[id]).ListItem.Title)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,episode)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestEpisode.1.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.1.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.1.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.2.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.2.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.2.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.3.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.3.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.3.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.4.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.4.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.4.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.5.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.5.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.5.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.6.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.6.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.6.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.7.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.7.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.7.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.8.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.8.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.8.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.9.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.9.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.9.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                    | String.IsEqual(Window(Home).Property(LatestEpisode.10.ShowTitle),Container($PARAM[id]).ListItem.TvShowTitle) + String.IsEqual(Window(Home).Property(LatestEpisode.10.EpisodeSeason),Container($PARAM[id]).ListItem.Season) + String.IsEqual(Window(Home).Property(LatestEpisode.10.EpisodeTitle),Container($PARAM[id]).ListItem.Title)
-                  ] |
-                String.IsEqual(Container($PARAM[id]).ListItem.DBTYPE,musicvideo)
-                + [
-                    String.IsEqual(Window(Home).Property(LatestMusicVideo.1.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.1.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.1.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.2.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.2.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.2.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.3.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.3.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.3.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.4.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.4.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.4.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.5.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.5.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.5.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.6.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.6.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.6.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.7.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.7.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.7.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.8.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.8.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.8.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.9.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.9.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.9.Artist),Container($PARAM[id]).ListItem.Artist)
-                    | String.IsEqual(Window(Home).Property(LatestMusicVideo.10.Title),Container($PARAM[id]).ListItem.Title) + String.IsEqual(Window(Home).Property(LatestMusicVideo.10.Year),Container($PARAM[id]).ListItem.Year) +  String.IsEqual(Window(Home).Property(LatestMusicVideo.10.Artist),Container($PARAM[id]).ListItem.Artist)
-                  ]
-              ]
-            </visible>
-            <orientation>horizontal</orientation>                 
-            <control type="label">
-                <include>MultiWidgetsSubLabelDefinition</include>
-                <label>  •  </label>
-            </control>    
-            <control type="label">
-                <include>Def_Watched_Indicators_Clean</include>
-                <label>[COLOR=Dark2]&#61833;[/COLOR]</label>
-            </control>
         </control>
     </include>
 

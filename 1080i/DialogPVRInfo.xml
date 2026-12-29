@@ -22,38 +22,14 @@
                 <control type="group" description="Poster">
                     <left>SidePad</left>
                     <top>PosterPad</top>
-                    <control type="image">
-                        <centertop>PosterH</centertop>
-                        <width>PosterH</width>
-                        <height>48</height>
-                        <aspectratio>stretch</aspectratio>
-                        <texture>diffuse/shadowspot.png</texture>
-                    </control>
-                    <control type="image">
-                        <left>-24</left>
-                        <top>-24</top>
-                        <width>PosterShadowH</width>
-                        <height>PosterShadowH</height>
-                        <texture border="32" infill="false">common/$VAR[shadow-24]</texture>
-                    </control>
-                    <control type="image">
-                        <width>PosterH</width>
-                        <height>PosterH</height>
-                        <texture border="5" colordiffuse="Fallback">common/box.png</texture>
-                    </control>
-                    <control type="image">
-                        <width>PosterH</width>
-                        <height>PosterH</height>
-                        <fadetime>PosterFanartFadetime</fadetime>
-                        <aspectratio align="center" aligny="center" scalediffuse="false">keep</aspectratio>
-                        <texture diffuse="diffuse/listposter.png" background="true">$VAR[PVRThumbImage]</texture>
-                    </control>
-                    <control type="image">
-                        <width>PosterH</width>
-                        <height>PosterH</height>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
-                        <visible>Skin.HasSetting(global.showborders)</visible>
-                    </control>
+                    <width>PosterH</width>
+                    <height>PosterH</height>
+	                <include content="Layout_SidePoster">
+                        <param name="icon" value="$VAR[PVRThumbImage]" />
+	                    <param name="aspectratio" value="keep" />
+	                    <param name="fadetime" value="PosterFanartFadetime" />            
+	                    <param name="genre_bordersize" value="160" />
+	                </include>
                 </control>
             </control>
 

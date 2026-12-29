@@ -10,31 +10,28 @@
                     <label>19019</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVChannels)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioChannels)</onclick>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="9002">
                     <description>Guide</description>
                     <label>22020</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TvGuide)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioGuide)</onclick>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="9003">
                     <description>Recordings</description>
                     <label>19017</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVRecordings)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioRecordings)</onclick>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="9004">
                     <description>Providers</description>
                     <label>19334</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVProviders)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioProviders)</onclick>
-                    <include>DefContextButtonGradient</include>
+                    <include>DefContextButton</include>
                     <align>left</align>
                 </control>
                 <control type="button" id="9005">
@@ -42,34 +39,29 @@
                     <label>19040</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVTimers)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimers)</onclick>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="9006">
                     <description>Search</description>
                     <label>19138</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TvTimerRules)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimerRules)</onclick>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="9007">
                     <description>Search</description>
                     <label>137</label>
                     <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVSearch)</onclick>
                     <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioSearch)</onclick>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="28">
                     <description>Group</description>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="2">
                     <description>View</description>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="radiobutton" id="9008">
                     <description>Search</description>
@@ -77,30 +69,26 @@
                     <selected>Skin.HasSetting(pvr.fullepg)</selected>
                     <onclick>Skin.ToggleSetting(pvr.fullepg)</onclick>
                     <onclick>ReloadSkin()</onclick>
-                    <include>DefContextButtonGradient</include>
+                    <include>DefContextButton</include>
                     <visible>Window.IsVisible(MyPVRGuide.xml)</visible>
-                    <align>left</align>
                 </control>
                 <include>View_SideBlade_Sort</include>
                 <control type="radiobutton" id="6">
                     <description>Show Hidden Channels</description>
                     <label>19051</label>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                     <visible>Window.IsVisible(MyPVRChannels.xml)</visible>
                 </control>
                 <control type="radiobutton" id="7">
                     <description>Show Hidden Channels</description>
                     <label>19184</label>
                     <visible>Window.IsVisible(MyPVRRecordings.xml)</visible>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <control type="button" id="31">
                     <description>Filter</description>
                     <label>587</label>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                     <visible>Window.IsVisible(MyPVRChannels.xml)</visible>
                 </control>
                 <include>View_SideBlade_NowPlaying</include>
@@ -117,11 +105,7 @@
             <height>660</height>
             <control type="group">
                 <height>370</height>
-                <control type="image">
-                    <width>100%</width>
-                    <height>100%</height>
-                    <texture border="10" infill="false">common/$VAR[nofocus-shadow10]</texture>
-                </control>
+                <include>Layout_Shadow_10</include>
                 <control type="image">
                     <left>10</left>
                     <top>10</top>
@@ -145,7 +129,7 @@
                     <top>10</top>
                     <right>10</right>
                     <bottom>10</bottom>
-                    <texture colordiffuse="Fallback" border="4" background="true">common/diffuse_box.png</texture>
+                    <texture colordiffuse="Fallback" border="4" background="true">diffuse/pvrinfo.png</texture>
                     <visible>!Player.HasVideo | Skin.HasSetting(global.showvideo)</visible>
                 </control>
                 <control type="image">
@@ -168,14 +152,7 @@
                     <texture diffuse="diffuse/pvrinfo.png" background="true">$VAR[PVRThumbImage]</texture>
                     <fadetime>PosterFanartFadetime</fadetime>
                 </control>
-                <control type="image">
-                    <left>10</left>
-                    <top>10</top>
-                    <right>10</right>
-                    <bottom>10</bottom>
-                    <texture border="4" colordiffuse="Box2" infill="false">common/box21.png</texture>
-	                <visible>Skin.HasSetting(global.showborders)</visible>
-                </control>
+                <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
             </control>
             <control type="group">
                 <left>10</left>
@@ -1208,7 +1185,7 @@
                             <top>10</top>
                             <right>10</right>
                             <bottom>10</bottom>
-                            <texture colordiffuse="Box2" diffuse="diffuse/wall-fanart.png" border="4" background="true" infill="false">common/box21.png</texture>
+                            <texture colordiffuse="Border" diffuse="diffuse/wall-fanart.png" border="4" background="true" infill="false">common/border.png</texture>
                             <visible>Skin.HasSetting(global.showborders)</visible>
                             <visible>!ListItem.IsParentFolder </visible>
                         </control>
@@ -1364,7 +1341,7 @@
                             <top>10</top>
                             <right>10</right>
                             <bottom>10</bottom>
-                            <texture colordiffuse="Box2" diffuse="diffuse/wall-fanart.png" border="4" background="true" infill="false">common/box21.png</texture>
+                            <texture colordiffuse="Border" diffuse="diffuse/wall-fanart.png" border="4" background="true" infill="false">common/border.png</texture>
                             <visible>Skin.HasSetting(global.showborders)</visible>
                             <visible>!ListItem.IsParentFolder </visible>
                         </control>
@@ -1480,7 +1457,7 @@
                         <top>10</top>
                         <right>10</right>
                         <bottom>10</bottom>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </itemlayout>
@@ -1565,7 +1542,7 @@
                         <top>10</top>
                         <right>10</right>
                         <bottom>10</bottom>
-                        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                        <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                         <visible>Skin.HasSetting(global.showborders)</visible>
                     </control>
                 </focusedlayout>
@@ -1860,7 +1837,7 @@
                 <top>206</top>
                 <height>650</height>
                 <left>SidePad</left>
-                <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
+                <texture colordiffuse="Border" border="4" background="true" infill="false">common/border.png</texture>
                 <visible>Skin.HasSetting(global.showborders)</visible>
                 <visible>!ListItem.IsParentFolder </visible>
             </control>

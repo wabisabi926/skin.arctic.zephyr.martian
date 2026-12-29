@@ -19,18 +19,16 @@
                 <include>Def9000GroupList</include>
                 <control type="button" id="2">
                     <description>View</description>
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                 </control>
                 <include>View_SideBlade_Common</include>
                 <control type="button" id="55554">
-                    <include>DefContextMenuLabel</include>
+                    <include>DefContextButtonSectionLabel</include>
                     <label>14230</label>
                     <visible>!String.IsEmpty(Container.PluginName)</visible>
                 </control>
                 <control type="button" id="9099">
-                    <include>DefContextButtonGradient</include>
-                    <align>left</align>
+                    <include>DefContextButton</include>
                     <label>10140</label>
                     <onclick>Addon.OpenSettings($INFO[Container.PluginName])</onclick>
                     <visible>!String.IsEmpty(Container.PluginName)</visible>

@@ -46,6 +46,8 @@
     <include file="Includes_PVR.xml"/>
     <include file="Includes_OSD.xml"/>
     <include file="Includes_VideoLyrics.xml"/>
+    <include file="Includes_Layouts.xml"/>
+    <include file="Includes_Lists.xml"/>
     <include file="Includes_Dialogs.xml"/>
     <include file="Includes_DialogInfo.xml"/>
     <include file="Includes_DialogSelect.xml"/>
@@ -100,7 +102,7 @@
     <expression name="UseDefaultJumpbar">Skin.HasSetting(DisableSkinInfoScrollbar) | !System.AddonIsEnabled(script.skin.info.service)</expression>
     <expression name="UseIMDbTrailer">Skin.HasSetting(Use.IMDB.Trailer) + System.AddonIsEnabled(plugin.video.imdb.trailers)</expression>
     <expression name="TMDbHelperDataEnabled">Skin.HasSetting(TMDbHelper.Service)</expression>
-    <expression name="TMDbHelperBlurEnabled">Skin.HasSetting(TMDbHelper.EnableBlur) + $EXP[TMDbHelperDataEnabled]</expression>
+    <expression name="TMDbHelperBlurEnabled">Skin.HasSetting(TMDbHelper.EnableBlur)</expression>
 	<expression name="IsVideoInfo">Window.IsVisible(DialogVideoInfo.xml) + ![String.IsEqual(ListItem.Property(item.type),person) | String.IsEqual(ListItem.Property(dbtype),person) | String.IsEqual(ListItem.Property(Param.Info),person)]</expression>
 	<expression name="IsPersonInfo">Window.IsVisible(DialogVideoInfo.xml) + [String.IsEqual(ListItem.Property(item.type),person) | String.IsEqual(ListItem.Property(dbtype),person) | String.IsEqual(ListItem.Property(Param.Info),person)]</expression>
 
@@ -110,35 +112,44 @@
     <expression name="ItemIsLiveTV">String.StartsWith(ListItem.FolderPath,pvr://channels/tv) | String.StartsWith(ListItem.FolderPath,pvr://recordings/tv) | String.StartsWith(ListItem.FolderPath,pvr://timers/tv)</expression>
     <expression name="ItemIsLiveTVHub">String.StartsWith(Container(9500).ListItem.FolderPath,pvr://channels/tv) | String.StartsWith(Container(9500).ListItem.FolderPath,pvr://recordings/tv) | String.StartsWith(Container(9500).ListItem.FolderPath,pvr://timers/tv)</expression>
     <expression name="ItemIsLiveTV301">String.StartsWith(Container(301).ListItem.FolderPath,pvr://channels/tv) | String.StartsWith(Container(301).ListItem.FolderPath,pvr://recordings/tv) | String.StartsWith(Container(301).ListItem.FolderPath,pvr://timers/tv)</expression>
-    
-    <expression name="HasImage_ListItem_IconResource">
-        [ Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(home)] + String.IsEqual(ListItem.DBType,country) + [!String.IsEmpty(Skin.String(moviecountry.icons.path)) | System.AddonIsEnabled(resource.images.moviecountryicons.maps)]
-        | [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(home)] + String.IsEqual(ListItem.DBType,genre) + [!String.IsEmpty(Skin.String(genre.icons.path)) | System.AddonIsEnabled(resource.images.moviegenreicons.transparent)]
-        | [Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(home)] + String.IsEqual(ListItem.DBType,studio) + [!String.IsEmpty(Skin.String(studio.logos.path)) | System.AddonIsEnabled(resource.images.studios.white)]
+
+    <expression name="ItemIsPVRItem">Window.IsVisible(home) + [String.StartsWith(ListItem.FolderPath,pvr://channels/) | String.StartsWith(ListItem.FolderPath,pvr://recordings/) | String.StartsWith(ListItem.FolderPath,pvr://timers/)]</expression>
+
+    <expression name="HasArtLandscape5161">!String.IsEmpty(Container(5161).ListItem.Art(landscape)) + !Skin.HasSetting(DisableLandscapeArt) | !String.IsEmpty(Container(5161).ListItem.Art(season.landscape)) + !Skin.HasSetting(DisableLandscapeArt) | !String.IsEmpty(Container(5161).ListItem.Art(tvshow.landscape)) + !Skin.HasSetting(DisableLandscapeArt) | !String.IsEmpty(Container(5161).ListItem.Art(fanart)) | !String.IsEmpty(Container(5161).ListItem.Art(season.fanart)) | !String.IsEmpty(Container(5161).ListItem.Art(tvshow.fanart)) | !String.IsEmpty(Container(5161).ListItem.Thumb)</expression>
+
+    <expression name="HasArtPoster">!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Thumb) + !$EXP[ItemIsPVRItem] | !String.IsEmpty(ListItem.Art(animatedposter)) + Skin.HasSetting(furniture.animatedposters)</expression>        
+    <expression name="HasArtFanart">!String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(season.fanart)) | !String.IsEmpty(ListItem.Art(tvshow.fanart)) | !String.IsEmpty(ListItem.Thumb) + !$EXP[ItemIsPVRItem] | !String.IsEmpty(ListItem.Art(animatedfanart)) + !String.IsEqual(ListItem.DBType,episode) + Skin.HasSetting(furniture.animatedfanarts) | !String.IsEmpty(ListItem.EpgEventIcon)</expression>
+    <expression name="HasArtLandscape">!Control.HasFocus(5161) + [!String.IsEmpty(ListItem.Art(landscape)) + !Skin.HasSetting(DisableLandscapeArt) | !String.IsEmpty(ListItem.Art(season.landscape)) + !Skin.HasSetting(DisableLandscapeArt) | !String.IsEmpty(ListItem.Art(tvshow.landscape)) + !Skin.HasSetting(DisableLandscapeArt) | $EXP[HasArtFanart]] | Control.HasFocus(5161) + $EXP[HasArtLandscape5161]</expression>
+    <expression name="HasArtThumbnail">[Window.IsVisible(MyVideoNav.xml) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets)] | $EXP[ItemIsLiveTV]] + $EXP[HasArtLandscape] | !String.IsEmpty(ListItem.Thumb) + !$EXP[ItemIsPVRItem]</expression>
+
+    <expression name="UseIconResource">
+        [ Window.IsVisible(MyVideoNav.xml) | Window.IsVisible(home)] +
+        [ String.IsEqual(ListItem.DBType,genre) + [String.IsEmpty(Skin.String(genre.icons.path)) + System.AddonIsEnabled(resource.images.moviegenreicons.transparent) | !String.IsEmpty(Skin.String(genre.icons.path))]
+          | String.IsEqual(ListItem.DBType,country) + [String.IsEmpty(Skin.String(moviecountry.icons.path)) + System.AddonIsEnabled(resource.images.moviecountryicons.maps) | !String.IsEmpty(Skin.String(moviecountry.icons.path))]
+          | String.IsEqual(ListItem.DBType,studio) + [String.IsEmpty(Skin.String(studio.logos.path)) + System.AddonIsEnabled(resource.images.studios.white) | !String.IsEmpty(Skin.String(studio.logos.path))]
+        ]
     </expression>
 
     <expression name="IsDefaultStudioIcon">
-        String.IsEqual(ListItem.DBType,studio) + [String.IsEmpty(Skin.String(studio.logos.path)) | String.IsEqual(Skin.String(studio.logos.path),resource://resource.images.studios.white/)]    
+        String.IsEqual(ListItem.DBType,studio) + [String.IsEmpty(Skin.String(studio.logos.path)) + System.AddonIsEnabled(resource.images.studios.white) | String.IsEqual(Skin.String(studio.logos.path),resource://resource.images.studios.white/)]    
     </expression>
-    
+
     <expression name="IsDefaultGenreIcon">
-        !Window.IsVisible(MyMusicNav.xml) + String.IsEqual(ListItem.DBType,genre) + [String.IsEmpty(Skin.String(genre.icons.path)) | String.IsEqual(Skin.String(genre.icons.path),resource://resource.images.moviegenreicons.transparent/)]
+        !Window.IsVisible(MyMusicNav.xml) + String.IsEqual(ListItem.DBType,genre) + [String.IsEmpty(Skin.String(genre.icons.path)) + System.AddonIsEnabled(resource.images.moviegenreicons.transparent) | String.IsEqual(Skin.String(genre.icons.path),resource://resource.images.moviegenreicons.transparent/)]
     </expression>
     
     <expression name="IsDefaultCountryIcon">
-        String.IsEqual(ListItem.DBType,country) + [String.IsEmpty(Skin.String(moviecountry.icons.path)) | String.IsEqual(Skin.String(moviecountry.icons.path),resource://resource.images.moviecountryicons.maps/)]
+        String.IsEqual(ListItem.DBType,country) + [String.IsEmpty(Skin.String(moviecountry.icons.path)) + System.AddonIsEnabled(resource.images.moviecountryicons.maps) | String.IsEqual(Skin.String(moviecountry.icons.path),resource://resource.images.moviecountryicons.maps/)]
     </expression>
     
-    <expression name="IsDefaultIcon">
+    <expression name="IsDefaultIcon_C52">
         [String.IsEmpty(ListItem.Art(animatedposter)) | !Skin.HasSetting(furniture.animatedposters)]
-        + [String.IsEmpty(ListItem.Art(season.poster)) | Window.IsVisible(Home)]
+        + String.IsEmpty(ListItem.Art(season.poster))
         + String.IsEmpty(ListItem.Art(poster))
         + String.IsEmpty(ListItem.Art(tvshow.poster))
-        + String.IsEmpty(ListItem.EpgEventIcon)
-        + [!$EXP[HasImage_ListItem_IconResource] + String.StartsWith(ListItem.Icon,Default)
-        | $EXP[HasImage_ListItem_IconResource] + [$EXP[IsDefaultStudioIcon] | $EXP[IsDefaultGenreIcon] | $EXP[IsDefaultCountryIcon]]]
+        + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]
     </expression>
-    
+        
     <expression name="IsDefaultIcon_C6">
        ![String.IsEqual(Container(6).ListItem.DBType,tvshow) + !String.IsEmpty(Container(6).ListItem.Art(tvshow.poster))]
         + ![[String.IsEqual(Container(6).ListItem.DBType,movie) | String.IsEqual(Container(6).ListItem.DBType,tvshow)] + !String.IsEmpty(Container(6).ListItem.Art(poster))]
@@ -177,7 +188,7 @@
     </expression>
 
     <expression name="IsAudioCodecAuro3DHub">
-        [String.Contains(Container(9500).ListItem.AudioCodec,dtshd) | String.isEqual(Container(9500).ListItem.AudioCodec,dtsma) | String.IsEqual(Container(9500).ListItem.AudioCodec,flac) | String.StartsWith(Container(9500).ListItem.AudioCodec,pcm)] + Integer.isGreaterOrEqual(Container(9500).ListItem.AudioChannels,6) + [String.Contains(Container(9500).ListItem.FileNameAndPath,auro-3d) | String.Contains(Container(9500).ListItem.FileNameAndPath,auro3d)]
+        [String.Contains(Container(9500).ListItem.AudioCodec,dtshd) | String.IsEqual(Container(9500).ListItem.AudioCodec,dtsma) | String.IsEqual(Container(9500).ListItem.AudioCodec,flac) | String.StartsWith(Container(9500).ListItem.AudioCodec,pcm)] + Integer.isGreaterOrEqual(Container(9500).ListItem.AudioChannels,6) + [String.Contains(Container(9500).ListItem.FileNameAndPath,auro-3d) | String.Contains(Container(9500).ListItem.FileNameAndPath,auro3d)]
     </expression>
 
     <expression name="IsVideoHDR10Plus">
@@ -195,7 +206,7 @@
     </expression>
 
     <expression name="IsVideo3DHub">
-        Container(9500).ListItem.IsStereoscopic | String.Contains(Container(9500).ListItem.FilenameAndPath,.3D) | [String.Contains(Container(9500).ListItem.FilenameAndPath,-3D) + !String.Contains(ListItem.FileNameAndPath,auro-3d)]
+        Container(9500).ListItem.IsStereoscopic | String.Contains(Container(9500).ListItem.FilenameAndPath,.3D) | [String.Contains(Container(9500).ListItem.FilenameAndPath,-3D) + !String.Contains(Container(9500).ListItem.FileNameAndPath,auro-3d)]
         | String.Contains(Container(9500).ListItem.FilenameAndPath,_3D)
     </expression>
 
@@ -272,13 +283,12 @@
     </expression>
     
     <expression name="InGameMode">
+     [Window.IsVisible(games) + !String.IsEmpty(Container.PluginName)] |
      [ String.Contains(Container.FolderPath,plugin://plugin.program.ael) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.advanced.emulator.launcher) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.akl) 
         | String.Contains(Container.FolderPath,plugin://plugin.program.AML) 
-        | String.Contains(Container.FolderPath,plugin://plugin.program.iagl) 
-        | Window.IsActive(games) 
-        | Container.Content(games) ]
+        | String.Contains(Container.FolderPath,plugin://plugin.program.iagl) ]
     </expression>
     
     <expression name="IsVideoAssets">
@@ -290,10 +300,10 @@
     </expression>
     
     <expression name="HasEnableExtendedListInfo">
-        Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(songs) | Container.Content(albums) | Container.Content(artists) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos) | $EXP[InGameMode] |  $EXP[IsVideoAssets]
+        Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(songs) | Container.Content(albums) | Container.Content(artists) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos) | Container.Content(games) | $EXP[InGameMode] |  $EXP[IsVideoAssets]
     </expression>
     <expression name="HasEnableProgressInfo">
-        Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | $EXP[IsVideoAssets]
+        [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | $EXP[IsVideoAssets]] + !$EXP[InGameMode]
     </expression>
     <expression name="HasEnableRatingInfo">
         Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(episodes) | $EXP[InGameMode] | $EXP[IsVideoAssets] | Window.IsVisible(videoplaylist)
@@ -561,22 +571,6 @@
         <onunfocus>ClearProperty(SetUserRating,home)</onunfocus>
     </include>
 
-    <variable name="nofocus-shadow10">
-        <value>nofocus-shadow36.png</value>
-    </variable>
-
-    <variable name="shadow-24">
-        <value>shadow-24.png</value>
-    </variable>
-
-    <variable name="background_side">
-        <value>background_side.png</value>
-    </variable>
-
-    <variable name="background_top">
-        <value>background_top.png</value>
-    </variable>
-
     <variable name="ColorTheme">
         <value condition="String.StartsWith(Skin.CurrentColourTheme,Light)">light</value>
         <value>dark</value>
@@ -750,7 +744,7 @@
             <content>$VAR[Path_Set_Content]</content>
         </control>
     </include>
-    
+
     <expression name="Widget_HasStaticContent">
         String.StartsWith(Container(211).ListItem.Property(widgetPath),weather)
         | String.IsEqual(Container(211).ListItem.Property(widgetPath),submenu)

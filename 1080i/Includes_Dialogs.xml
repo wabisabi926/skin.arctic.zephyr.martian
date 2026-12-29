@@ -1,157 +1,337 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
-    <include name="Dialog_Standard_Layout">
-        <param name="header_id"/>
-        <param name="header_label"/>
+    <include name="Dialog_Standard_Background">
         <param name="width" default="1080"/>
-        <param name="height" default="900"/>
-        
+        <param name="height" default="870"/>
+        <param name="animation" default="true"/>
+
         <definition>
-            <control type="group">
-                <include content="DefDialogBackground">
-                    <param name="width" value="$PARAM[width]"/>
-                    <param name="height" value="$PARAM[height]"/>
-                </include>
-                <include content="Dialog_Part_HeaderLabel">
-                    <param name="id" value="$PARAM[header_id]" />
-                    <param name="label" value="$PARAM[header_label]" />
-                </include>
-                <include>Dialog_Part_Logo</include>
-                <include>Dialog_Part_Line</include>
-                <nested />
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <height>$PARAM[height]</height>
+            <width>$PARAM[width]</width>
+            <include condition="$PARAM[animation]">Animation.ZoomIn</include>
+            <include condition="$PARAM[animation]">Animation.FadeOut</include>
+            <control type="image">
+                <include condition="!Skin.HasSetting(DisableShadows)">Def_Shadow_24</include>
+                <texture colordiffuse="White100" border="16">common/box.png</texture>
             </control>
         </definition>
     </include>
 
-    <include name="Dialog_Part_HeaderLabel">
-	    <control type="label" id="$PARAM[id]">
-	        <include>DefDialogHeader</include>
-	        <label>$PARAM[label]</label>
-	    </control>
+    <include name="Dialog_Standard_Header">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="pad" default="DialogPad"/>
+        <definition>
+            <control type="group">
+                <left>$PARAM[pad]</left>
+                <right>$PARAM[pad]</right>
+                <include content="Kodi_Logo">
+                    <param name="dimensions" value="40"/>
+                    <param name="top" value="32"/>
+                    <param name="left" value="0"/>
+                </include>
+                <control type="label" id="$PARAM[id]">
+                    <description>header label</description>
+                    <top>17</top>
+                    <left>55</left>
+                    <right>0</right>
+                    <font>MediumBold</font>
+                    <textcolor>Black70</textcolor>
+                    <label>$PARAM[label]</label>
+                </control>
+	            <control type="image">
+	                <top>87</top>
+	                <left>0</left>
+	                <right>0</right>
+	                <height>1</height>
+	                <colordiffuse>Black12</colordiffuse>
+	                <texture>common/white.png</texture>
+	            </control>      
+            </control>
+        </definition>
     </include>
 
-    <include name="Dialog_Part_Logo">
-	    <include content="Kodi_Logo">
-	        <param name="dimensions" value="40"/>
-	        <param name="top" value="40"/>
-	        <param name="left" value="40"/>
-	    </include>
+    <include name="Dialog_Standard_Image">
+        <param name="image"/>      
+        <param name="visible" default="true" />      
+        <param name="is_defaulticon" default="false" />      
+        <param name="top" default="347" />      
+        <param name="flipx" default="false" />
+
+        <definition>
+            <control type="image">
+                <right>DialogPad</right>
+                <top>$PARAM[top]</top>
+                <width>300</width>
+                <height>450</height>
+                <texture fallback="DefaultAddonNone.png" flipx="true">$PARAM[image]</texture>
+                <aspectratio align="center" aligny="bottom">keep</aspectratio>
+                <visible>$PARAM[visible] + $PARAM[flipx] + !$PARAM[is_defaulticon]</visible>
+            </control>
+            <control type="image">
+                <right>DialogPad</right>
+                <top>$PARAM[top]</top>
+                <width>300</width>
+                <height>450</height>
+                <texture colordiffuse="Black70" flipx="true" fallback="DefaultAddonNone.png">$PARAM[image]</texture>
+                <aspectratio align="center" aligny="bottom">keep</aspectratio>
+                <visible>$PARAM[visible] + $PARAM[flipx] + $PARAM[is_defaulticon]</visible>
+            </control>
+            <control type="image">
+                <right>DialogPad</right>
+                <top>$PARAM[top]</top>
+                <width>300</width>
+                <height>450</height>
+                <texture fallback="DefaultAddonNone.png">$PARAM[image]</texture>
+                <aspectratio align="center" aligny="bottom">keep</aspectratio>
+                <visible>$PARAM[visible] + !$PARAM[flipx] + !$PARAM[is_defaulticon]</visible>
+            </control>
+            <control type="image">
+                <right>DialogPad</right>
+                <top>$PARAM[top]</top>
+                <width>300</width>
+                <height>450</height>
+                <texture colordiffuse="Black70" fallback="DefaultAddonNone.png">$PARAM[image]</texture>
+                <aspectratio align="center" aligny="bottom">keep</aspectratio>
+                <visible>$PARAM[visible] + !$PARAM[flipx] + $PARAM[is_defaulticon]</visible>
+            </control>
+        </definition>    
+    </include>
+
+    <include name="Dialog_Standard_FooterLabel">
+	    <font>Tiny</font>
+        <height>36</height>
+        <bottom>20</bottom>
+	    <textcolor>Black70</textcolor>
+    </include>
+
+    <include name="Dialog_Standard_ItemCount">
+        <param name="visible" default="true" />
+        <definition>
+	        <control type="label">
+                <visible>$PARAM[visible]</visible>	              
+	            <include>Dialog_Standard_FooterLabel</include>
+	            <include>Animation.FadeIn</include>
+	            <include>Animation.FadeOut</include>
+	            <right>DialogPad</right>
+	            <align>right</align>
+	            <label>$VAR[DialogSelectlabel]</label>
+	        </control>
+        </definition>
+    </include>
+
+    <include name="Dialog_Standard_Button">
+        <width>300</width>
+        <font>Button</font>
+        <textcolor>Black70</textcolor>
+        <texturefocus colordiffuse="$VAR[ColorHighlight]" border="5">common/box.png</texturefocus>
+    </include>
+
+    <include name="Dialog_Standard_Right_Grouplist">
+        <param name="top" default="DialogTop" />
+        <param name="onleft" default="60" />
+        <param name="onright" default="3" />
+        <definition>
+            <top>$PARAM[top]</top>              
+            <right>DialogPad</right>
+            <width>300</width>
+            <itemgap>DialogButtonsItemgap</itemgap>
+            <orientation>vertical</orientation>
+            <usecontrolcoords>true</usecontrolcoords>
+            <onleft>$PARAM[onleft]</onleft>
+            <onright>$PARAM[onright]</onright>
+        </definition>        
     </include>
     
-    <include name="Dialog_Part_Line">
-	    <control type="image">
-	        <top>95</top>
-	        <left>40</left>
-	        <right>40</right>
-	        <height>1</height>
-	        <colordiffuse>Black12</colordiffuse>
-	        <texture>common/white.png</texture>
-	    </control>      
+    <include name="Dialog_Separator">
+        <param name="top" default="DialogTop" />
+        <param name="right" default="DialogRightGroupWidth" />
+        <param name="height" default="687" />
+        <definition>
+            <control type="image">
+                <top>$PARAM[top]</top>
+                <right>$PARAM[right]</right>
+                <height>$PARAM[height]</height>
+                <width>1</width>
+                <texture colordiffuse="Black12">common/white.png</texture>
+            </control>
+        </definition>        
     </include>
 
-    <include name="Dialog_Part_CurrentItem">
-        <control type="label">
-            <include>Animation.FadeIn</include>
-            <include>Animation.FadeOut</include>
-            <right>40</right>
-            <font>Tiny</font>
-            <height>50</height>
-            <bottom>30</bottom>
-            <align>right</align>
-            <textcolor>Black70</textcolor>
-            <label>$VAR[DialogSelectlabel]</label>
+    <include name="Dialog_Scrollbar">
+        <param name="id" default="60"/>
+        <param name="height" default="687"/>
+        <param name="top" default="DialogTop"/>
+        <param name="right" default="DialogRightGroupWidth"/>
+        <param name="onleft" default="noop"/>
+        <param name="onright" default="noop"/>
+
+        <definition>
+			<control type="group">
+				<include content="Dialog_Separator">
+				    <param name="right" value="$PARAM[right]" />
+				    <param name="height" value="$PARAM[height]" />
+				</include>
+                <animation effect="fade" start="0" end="100" time="100" condition="!Control.HasFocus($PARAM[id]) + !Container.Scrolling">Conditional</animation>
+			</control>			
+			<include content="Furniture_Scrollbar_Dialog">
+			    <param name="id" value="$PARAM[id]"/>
+			    <param name="onleft" value="$PARAM[onleft]"/>
+			    <param name="onright" value="$PARAM[onright]"/>
+			    <param name="height" value="$PARAM[height]"/>
+			    <param name="centerright" value="$PARAM[right]" />
+			</include>        
+        </definition>
+    </include>	
+
+    <include name="Dialog_Default_Buttons">
+        <control type="button" id="5">
+            <description>Manual</description>
+            <include>Dialog_Standard_Button</include>
+            <visible>Control.IsEnabled(5) + !String.IsEmpty(Control.GetLabel(5))</visible>
         </control>
+        <control type="button" id="8">
+            <description>Add/Get More...</description>
+            <include>Dialog_Standard_Button</include>
+            <visible>Control.IsEnabled(8) + !String.IsEmpty(Control.GetLabel(8))</visible>
+        </control>      
+        <control type="button" id="7">
+            <description>Cancel</description>
+            <include>Dialog_Standard_Button</include>
+            <label>222</label>
+            <visible>Control.IsEnabled(7)</visible>
+        </control>      
     </include>
-	
-	<include name="Dialog_List">
-        <param name="id" />        
+
+    <include name="Dialog_Standard_List">
+        <param name="id" default="3" />        
         <param name="control" default="list"/>        
-        <param name="item_w" default="696" />        
+        <param name="top" default="DialogTop" />
+        <param name="left" default="0" />
+        <param name="width" default="720" />
+        <param name="height" default="690" />
+        <param name="onleft" default="noop" />
+        <param name="onright" default="60" />
+        <param name="pagecontrol" default="60" />
+        <param name="orientation" default="vertical" />        
+        <param name="item_w" default="719" />        
         <param name="item_h" default="66" />
-        <param name="itemlayout_include" />
-        <param name="itemlayout_w" default="696"/>
+        <param name="itemlayout_include" default="Dialog_SimpleList_Layout"/>
+        <param name="itemlayout_w" default="719"/>
         <param name="itemlayout_h" default="69"/>
-        <param name="focused" default="true"/>
         <param name="indicators" default="true" />      
-        <param name="selected" default="ListItem.IsSelected" />
-        <param name="default_icon" default="false" />      
+        <param name="item_selected" default="ListItem.IsSelected" />
+        <param name="is_defaulticon" default="false" />      
         <param name="textcolor" default="Black70" />      
         <param name="altfocus" default="false" />
-		<definition>
-			<control type="$PARAM[control]" id="$PARAM[id]">
-				<nested />
-	            <itemlayout height="$PARAM[itemlayout_h]" width="$PARAM[itemlayout_w]">
-	            	<include content="$PARAM[itemlayout_include]">
-				        <param name="item_w" value="$PARAM[item_w]" />        
-				        <param name="item_h" value="$PARAM[item_h]" />
-				        <param name="indicators" value="$PARAM[indicators]" />      
-				        <param name="selected" value="$PARAM[selected]"  />
-				        <param name="default_icon" value="$PARAM[default_icon]"  />      
-				        <param name="textcolor" value="$PARAM[textcolor]" />      
-				        <param name="focused" value="false"/>
-				        <param name="misc" value="$PARAM[misc]"/>
-	            	</include>
-	            </itemlayout>
-	            <focusedlayout height="$PARAM[itemlayout_h]" width="$PARAM[itemlayout_w]" condition="!$PARAM[focused] + !$PARAM[altfocus]">
-	            	<include content="$PARAM[itemlayout_include]">
-				        <param name="item_w" value="$PARAM[item_w]" />        
-				        <param name="item_h" value="$PARAM[item_h]" />
-				        <param name="indicators" value="$PARAM[indicators]" />      
-				        <param name="selected" value="$PARAM[selected]"  />
-				        <param name="default_icon" value="$PARAM[default_icon]"  />      
-				        <param name="textcolor" value="$PARAM[textcolor]" />      
-				        <param name="focused" value="false"/>
-				        <param name="misc" value="$PARAM[misc]"/>
-	            	</include>
-	            </focusedlayout>
-	            <focusedlayout height="$PARAM[itemlayout_h]" width="$PARAM[itemlayout_w]" condition="$PARAM[focused] | $PARAM[altfocus]">
-					<include content="Dialog_List_Layout_Highlight">
-				        <param name="focused" value="$PARAM[focused]" />
-				        <param name="item_h" value="$PARAM[item_h]" />
-					</include>
-	            	<include content="$PARAM[itemlayout_include]">
-				        <param name="item_w" value="$PARAM[item_w]" />        
-				        <param name="item_h" value="$PARAM[item_h]" />
-				        <param name="indicators" value="$PARAM[indicators]" />      
-				        <param name="selected" value="$PARAM[selected]"  />
-				        <param name="default_icon" value="$PARAM[default_icon]"  />      
-				        <param name="textcolor" value="Selected" />      
-				        <param name="focused" value="true"/>
-				        <param name="misc" value="$PARAM[misc]"/>
-	            	</include>
-	            </focusedlayout>
-			</control>
-		</definition>
-	</include>
-
+        <definition>
+            <include content="List_Core">
+                <param name="id" value="$PARAM[id]" />
+                <param name="control" value="$PARAM[control]" />
+                <param name="orientation" value="$PARAM[orientation]" />        
+		        <param name="itemlayout_include" value="$PARAM[itemlayout_include]" />
+		        <param name="itemlayout_w" value="$PARAM[itemlayout_w]" />
+		        <param name="itemlayout_h" value="$PARAM[itemlayout_h]" />
+                <param name="item_w" value="$PARAM[item_w]" />        
+                <param name="item_h" value="$PARAM[item_h]" />
+                <param name="indicators" value="$PARAM[indicators]" />      
+                <param name="item_selected" value="$PARAM[item_selected]"  />
+                <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
+                <param name="textcolor" value="$PARAM[textcolor]" />      
+                <param name="misc" value="$PARAM[misc]"/>
+                <param name="focusedlayout_special" value="true" />
+                <top>$PARAM[top]</top>
+                <left>$PARAM[left]</left>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <onleft>$PARAM[onleft]</onleft>
+                <onright>$PARAM[onright]</onright>
+                <pagecontrol>$PARAM[pagecontrol]</pagecontrol>
+		        <focusedlayout height="$PARAM[itemlayout_h]" width="$PARAM[itemlayout_w]">
+		            <control type="group">
+		                <visible>Control.HasFocus($PARAM[id]) | $PARAM[altfocus]</visible>
+		                <left>$PARAM[offset_x]</left>
+		                <right>-$PARAM[offset_x]</right>
+		                <top>$PARAM[offset_y]</top>
+		                <bottom>-$PARAM[offset_y]</bottom>
+		                <include content="$PARAM[itemlayout_include]">
+		                    <param name="id" value="$PARAM[id]" />        
+		                    <param name="item_w" value="$PARAM[item_w]" />        
+		                    <param name="item_h" value="$PARAM[item_h]" />
+		                    <param name="indicators" value="$PARAM[indicators]" />      
+		                    <param name="item_selected" value="$PARAM[item_selected]"  />
+		                    <param name="icon" value="$PARAM[icon]"  />      
+		                    <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
+		                    <param name="diffuse" value="$PARAM[diffuse]" />      
+		                    <param name="textcolor" value="Selected" />      
+		                    <param name="selected" value="true"/>
+		                    <param name="focusedlayout" value="true"/>
+		                    <param name="detailed" value="$PARAM[detailed]" />
+		                    <param name="misc" value="$PARAM[misc]"/>
+		                </include>
+		            </control>
+		            <control type="group">
+		                <visible>!Control.HasFocus($PARAM[id]) + !$PARAM[altfocus]</visible>
+		                <left>$PARAM[offset_x]</left>
+		                <right>-$PARAM[offset_x]</right>
+		                <top>$PARAM[offset_y]</top>
+		                <bottom>-$PARAM[offset_y]</bottom>
+		                <include content="$PARAM[itemlayout_include]">
+		                    <param name="id" value="$PARAM[id]" />        
+		                    <param name="item_w" value="$PARAM[item_w]" />        
+		                    <param name="item_h" value="$PARAM[item_h]" />
+		                    <param name="indicators" value="$PARAM[indicators]" />      
+		                    <param name="item_selected" value="$PARAM[item_selected]"  />
+		                    <param name="icon" value="$PARAM[icon]"  />      
+		                    <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
+		                    <param name="diffuse" value="$PARAM[diffuse]" />      
+		                    <param name="textcolor" value="$PARAM[textcolor]" />      
+		                    <param name="selected" value="false"/>
+		                    <param name="focusedlayout" value="true"/>
+		                    <param name="detailed" value="$PARAM[detailed]" />
+		                    <param name="misc" value="$PARAM[misc]"/>
+		                </include>
+		            </control>
+		        </focusedlayout>
+                <nested />
+            </include>
+        </definition>
+    </include>
+	
     <include name="Dialog_List_Layout_Highlight">
-	    <control type="image">
-	        <left>0</left>
-	        <right>0</right>
-	        <height>$PARAM[item_h]</height>
-	        <texture border="5" colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
-            <animation effect="fade" start="100" end="50" condition="!$PARAM[focused]">Conditional</animation>
-	    </control>
-	    <control type="image">
-	        <left>0</left>
-	        <right>0</right>
-	        <height>$PARAM[item_h]</height>
-	        <texture border="8" colordiffuse="$VAR[ColorGradient]">common/gradient-box-wide-cut.png</texture>
-            <animation effect="fade" start="100" end="50" condition="!$PARAM[focused]">Conditional</animation>
-	    </control>
+        <param name="item_h" default="66" />
+        <param name="selected" default="true" />
+        <definition>
+            <control type="group">
+	            <animation effect="fade" start="100" end="50" condition="!$PARAM[selected]">Conditional</animation>
+			    <control type="image">
+			        <left>0</left>
+			        <right>0</right>
+			        <height>$PARAM[item_h]</height>
+			        <texture border="5" colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
+			    </control>
+			    <control type="image">
+			        <left>0</left>
+			        <right>0</right>
+			        <height>$PARAM[item_h]</height>
+			        <texture border="8" colordiffuse="$VAR[ColorGradient]">common/gradient-box-wide-cut.png</texture>
+                    <visible>!Skin.HasSetting(EnableMonochromeHighlight)</visible>
+			    </control>
+		    </control>
+	    </definition>
 	</include>
 
 	<include name="Dialog_List_Layout_Icon">
 		<param name="width" default="111" />
-		<param name="offset_x" default="32" />
+		<param name="offset_x" default="30" />
 		<param name="offset_y" default="12" />
-		<param name="border_width" default="113" />
-		<param name="border_offset_x" default="31" />
-		<param name="border_offset_y" default="11" />
 		<param name="colordiffuse" default="Black70" />
-		<param name="focused" default="true" />
-		<param name="default_icon" default="false" />
+		<param name="selected" default="true" />
+		<param name="icon" default="$INFO[ListItem.Icon]" />
+		<param name="is_defaulticon" default="false" />
 		<definition>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -160,7 +340,7 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">scale</aspectratio>
 		        <texture diffuse="diffuse/dialogselect.png" fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>!Skin.HasSetting(global.hidecirles) + [$PARAM[focused] | !$PARAM[default_icon]]</visible>
+		        <visible>!Skin.HasSetting(global.hidecirles) + [$PARAM[selected] | !$PARAM[is_defaulticon]]</visible>
 		    </control>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -169,7 +349,7 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">scale</aspectratio>
 		        <texture colordiffuse="$PARAM[colordiffuse]" diffuse="diffuse/dialogselect.png" fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>!Skin.HasSetting(global.hidecirles) + !$PARAM[focused] + $PARAM[default_icon]</visible>
+		        <visible>!Skin.HasSetting(global.hidecirles) + !$PARAM[selected] + $PARAM[is_defaulticon]</visible>
 		    </control>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -178,7 +358,7 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">keep</aspectratio>
 		        <texture fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>Skin.HasSetting(global.hidecirles) + [$PARAM[focused] | !$PARAM[default_icon]]</visible>
+		        <visible>Skin.HasSetting(global.hidecirles) + [$PARAM[selected] | !$PARAM[is_defaulticon]]</visible>
 		    </control>
 		    <control type="image">
 		        <posx>$PARAM[offset_x]</posx>
@@ -187,21 +367,36 @@
 		        <height>$PARAM[width]</height>
 		        <aspectratio scalediffuse="false">keep</aspectratio>
 		        <texture colordiffuse="$PARAM[colordiffuse]" fallback="DefaultAddonNone.png">$PARAM[icon]</texture>
-		        <visible>Skin.HasSetting(global.hidecirles) + !$PARAM[focused] + $PARAM[default_icon]</visible>
+		        <visible>Skin.HasSetting(global.hidecirles) + !$PARAM[selected] + $PARAM[is_defaulticon]</visible>
 		    </control>
-		    <control type="image">
-		        <top>$PARAM[border_offset_y]</top>
-		        <left>$PARAM[border_offset_x]</left>
-		        <width>$PARAM[border_width]</width>
-		        <height>$PARAM[border_width]</height>
-		        <texture colordiffuse="Box2" border="4" background="true" infill="false">common/box21.png</texture>
-		        <visible>Skin.HasSetting(global.showborders) + Skin.HasSetting(global.hidecirles)</visible>
-		    </control>	
 		</definition>
 	</include>	    
 
+    <include name="Dialog_List_Layout_Indicator">
+        <param name="textcolor" default="Black70" />
+        <param name="item_selected" default="ListItem.IsSelected"/>        
+        <definition>
+            <control type="image">
+                <right>30</right>
+                <centertop>50%</centertop>
+                <width>24</width>
+                <height>24</height>
+                <texture colordiffuse="$PARAM[textcolor]">buttons/check-on.png</texture>
+                <visible>$PARAM[item_selected]</visible>
+            </control>
+            <control type="image">
+                <right>30</right>
+                <centertop>50%</centertop>
+                <width>24</width>
+                <height>24</height>
+                <texture colordiffuse="$PARAM[textcolor]">buttons/check-off.png</texture>
+                <visible>!$PARAM[item_selected]</visible>
+            </control>
+        </definition>
+    </include>
+    
 	<include name="Dialog_List_Layout_Labels">
-        <param name="offset_x" default="170"/>
+        <param name="offset_x" default="168"/>
         <param name="item_h" default="135"/>
         <param name="indicators" />      
         <param name="textcolor" />
@@ -239,13 +434,69 @@
 	        </control>
 		</definition>
     </include>
-    
+
+    <include name="Dialog_List_Layout_FourLabels">
+        <param name="offset_x" default="168"/>
+        <param name="item_h" default="135"/>
+        <param name="textcolor" />
+        <param name="label">$INFO[ListItem.Label]</param>
+        <param name="label2">$INFO[ListItem.Label2]</param>
+        <definition>
+            <control type="label">
+                <posy>-18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <font>SmallBold</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$PARAM[label]</label>
+            </control>
+            <control type="label">
+                <posy>18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <font>Mini</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label fallback="19055">$PARAM[label2]</label>
+            </control>
+            <control type="label">
+                <posy>-18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <align>right</align>
+                <font>SmallBold</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$PARAM[label3]</label>
+            </control>
+            <control type="label">
+                <posy>18</posy>
+                <left>$PARAM[offset_x]</left>
+                <right>30</right>
+                <height>$PARAM[item_h]</height>
+                <align>right</align>
+                <font>Mini</font>
+                <textcolor>$PARAM[textcolor]</textcolor>
+                <selectedcolor>$PARAM[textcolor]</selectedcolor>
+                <label>$PARAM[label4]</label>
+            </control>
+        </definition>
+    </include>
+        
     <include name="Dialog_SimpleList_Layout">
         <param name="misc" default="SmallBold"/>
         <param name="textcolor" />
     	<param name="indicators" />
-    	<param name="selected" />
+    	<param name="item_selected" default="ListItem.IsSelected"/>
         <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
 	        <control type="label">
 	            <left>30</left>
 	            <include content="def_right" condition="$PARAM[indicators]">
@@ -258,22 +509,27 @@
 	            <selectedcolor>$PARAM[textcolor]</selectedcolor>
 	            <info>ListItem.Label</info>
 	        </control>
-	        <include condition="$PARAM[indicators]" content="Def_IndicatorImage">
-	            <param name="selected" value="$PARAM[selected]" />
+	        <include condition="$PARAM[indicators]" content="Dialog_List_Layout_Indicator">
+	            <param name="item_selected" value="$PARAM[item_selected]" />
+	            <param name="textcolor" value="$PARAM[textcolor]" />
 	        </include>
         </definition>
     </include>
     
     <include name="Dialog_ThumbnailList_Layout">
     	<param name="icon" default="$VAR[Image_ListItem_DialogSelect]"/>
-    	<param name="default_icon" default="false" />
+    	<param name="is_defaulticon" default="false" />
         <param name="textcolor" />
     	<param name="indicators" />
-    	<param name="selected" />
+    	<param name="item_selected" default="ListItem.IsSelected" />
         <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
 			<include content="Dialog_List_Layout_Icon">
-		        <param name="default_icon" value="$PARAM[default_icon]"  />      
-		        <param name="focused" value="$PARAM[focused]"/>
+		        <param name="is_defaulticon" value="$PARAM[is_defaulticon]"  />      
+		        <param name="selected" value="$PARAM[selected]"/>
 				<param name="icon" value="$PARAM[icon]" />
 			</include>	
 			<include content="Dialog_List_Layout_Labels">
@@ -282,9 +538,36 @@
 		        <param name="textcolor" value="$PARAM[textcolor]"/>
 		        <param name="indicators" value="$PARAM[indicators]"/>
 			</include>
-	        <include condition="$PARAM[indicators]" content="Def_IndicatorImage">
-	            <param name="selected" value="$PARAM[selected]" />
+	        <include condition="$PARAM[indicators]" content="Dialog_List_Layout_Indicator">
+	            <param name="item_selected" value="$PARAM[item_selected]" />
+                <param name="textcolor" value="$PARAM[textcolor]" />
 	        </include>
+        </definition>
+    </include>
+
+    <include name="Dialog_MediaDetails_Layout">
+        <param name="textcolor" />
+        <definition>
+            <control type="image">
+                <left>0</left>
+                <right>0</right>
+                <height>$PARAM[item_h]</height>
+                <texture border="5" colordiffuse="Black12">common/white.png</texture>
+                <visible>!$PARAM[selected]</visible>
+            </control>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
+			<include content="Dialog_List_Layout_Icon">
+		        <param name="is_defaulticon" value="true"  />      
+		        <param name="selected" value="$PARAM[selected]"/>
+				<param name="icon" value="$INFO[ListItem.Icon]" />
+			</include>	
+			<include content="Dialog_List_Layout_Labels">
+		        <param name="textcolor" value="$PARAM[textcolor]"/>
+		        <param name="indicators" value="false"/>
+			</include>
         </definition>
     </include>
 
@@ -293,6 +576,10 @@
         <param name="indicators" />
         <param name="selected" />
         <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
             <include content="Dialog_List_Layout_Labels">
                 <param name="label" value="$VAR[Label_StreamList_Title]" />
                 <param name="label2" value="$VAR[Label_StreamList_Label2]"/>
@@ -301,17 +588,22 @@
                 <param name="indicators" value="true"/>
                 <param name="offset_x" value="30" />
             </include>
-            <include condition="$PARAM[indicators]" content="Def_IndicatorImage">
-                <param name="selected" value="$PARAM[selected]" />
+            <include condition="$PARAM[indicators]" content="Dialog_List_Layout_Indicator">
+                <param name="item_selected" value="ListItem.IsSelected" />
+                <param name="textcolor" value="$PARAM[textcolor]" />
             </include>
         </definition>
     </include>
 
     <include name="Dialog_MediaInfoList_Layout">
     	<param name="indicators" default="true"/>
-        <param name="selected" default="ListItem.IsSelected" />
+        <param name="item_selected" default="ListItem.IsSelected" />
         <param name="textcolor" />
         <definition>
+            <include content="Dialog_List_Layout_Highlight" condition="$PARAM[selected]">
+                <param name="selected" value="Control.HasFocus($PARAM[id])" />
+                <param name="item_h" value="$PARAM[item_h]" />
+            </include>
 			<include content="Dialog_List_Layout_Icon">
 				<param name="icon" value="$VAR[FanartImage]" />
 			</include>	
@@ -322,12 +614,147 @@
 		        <param name="textcolor" value="$PARAM[textcolor]"/>
 		        <param name="indicators" value="$PARAM[indicators]"/>
 			</include>
-	        <include condition="$PARAM[indicators]" content="Def_IndicatorImage">
-	            <param name="selected" value="$PARAM[selected]" />
+	        <include condition="$PARAM[indicators]" content="Dialog_List_Layout_Indicator">
+	            <param name="item_selected" value="$PARAM[item_selected]" />
+                <param name="textcolor" value="$PARAM[textcolor]" />
 	        </include>
         </definition>
     </include>
 
+    <include name="Dialog_Settings_ButtonGradient">
+        <radioposx>665</radioposx>
+        <left>0</left>
+        <align>left</align>
+        <textwidth>600</textwidth>
+        <width>719</width>
+        <height>66</height>
+        <font>Small</font>
+        <disabledcolor>Black12</disabledcolor>
+        <textcolor>Black70</textcolor>
+        <focusedcolor>Selected</focusedcolor>
+        <alttexturefocus colordiffuse="$VAR[ColorGradient]" border="5">common/gradient-box-wide-cut.png</alttexturefocus>
+        <texturefocus colordiffuse="$VAR[ColorGradient]" border="5">common/gradient-box-wide-cut.png</texturefocus>
+    </include>
+
+    <include name="Dialog_Settings_HintLabel">
+        <enable>false</enable>
+        <height>66</height>
+        <align>left</align>
+        <font>Button</font>
+        <disabledcolor>Black30</disabledcolor>
+        <textoffsetx>30</textoffsetx>
+    </include>
+
+    <include name="Dialog_Settings_Grouplist">
+        <param name="onleft" default="5" />
+        <param name="onright" default="60" />
+        <definition>
+	        <left>0</left>
+	        <height>687</height>
+	        <width>720</width>
+	        <top>DialogTop</top>
+	        <onleft>$PARAM[onleft]</onleft>
+	        <onright>$PARAM[onright]</onright>
+	        <usecontrolcoords>true</usecontrolcoords>
+	        <itemgap>3</itemgap>
+	        <pagecontrol>60</pagecontrol>
+	        <scrolltime>0</scrolltime>
+        </definition>  
+    </include>
+
+    <include name="Dialog_Settings_Layout">
+        <param name="header_label" />
+        <param name="controlid" default="11" />
+        <definition>
+            <include>GlobalOverlay</include>
+
+	        <control type="group">
+	            <include>Dialog_Standard_Background</include>
+	            <include content="Dialog_Standard_Header">
+	                <param name="label" value="$PARAM[header_label]"/>
+	            </include>
+                <include content="Def_Gradient_Settings_Image">
+                    <param name="controlid" value="$PARAM[controlid]" />
+                    <param name="left" value="0" />
+                    <param name="top" value="DialogTop" />
+                    <param name="width" value="719" />
+                    <param name="height" value="66" />
+                    <param name="slide" value="69" />
+                </include>
+                <nested />
+                <include content="Dialog_Scrollbar">
+                    <param name="onleft" value="$PARAM[controlid]" />
+                    <param name="onright" value="5" />
+                </include>
+                <!-- Buttons -->
+                <control type="grouplist">
+	                <include content="Dialog_Standard_Right_Grouplist">
+	                    <param name="onright" value="$PARAM[controlid]" />
+	                </include>
+                    <control type="button" id="5">
+                        <include>Dialog_Standard_Button</include>
+                        <label>15067</label>
+                        <onclick>Close</onclick>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Dialog_Info_Panel">
+        <param name="width" default="1320"/>
+        <param name="height" default="807"/>
+        <param name="top" default="140"/>
+
+        <definition>
+	        <include>Animation.FadeIn.Slide</include>
+	        <include>Animation.FadeOut</include>
+            <centerleft>50%</centerleft>
+            <top>$PARAM[top]</top>
+            <height>$PARAM[height]</height>
+            <width>$PARAM[width]</width>
+            <control type="image">
+                <include condition="!Skin.HasSetting(DisableShadows)">Def_Shadow_24</include>
+                <texture colordiffuse="White100" border="16">common/box.png</texture>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Dialog_SelectViewtype_Layout">
+        <param name="header_id"/>
+        <param name="header_label"/>
+        <param name="control_id" default="3" />
+        <definition>
+            <control type="group">
+                <include content="Dialog_Standard_Background">
+	                <param name="height" value="731"/>
+	                <param name="width" value="1546"/>
+                </include>
+                <include content="Dialog_Standard_Header">
+	                <param name="label" value="$PARAM[header_label]"/>
+	                <param name="id" value="$PARAM[header_id]"/>
+                </include>
+                <nested/>
+                <control type="image">
+                    <right>DialogPad</right>
+                    <top>DialogTop</top>
+                    <height>548</height>
+                    <width>974</width>
+                    <fadetime>150</fadetime>
+                    <texture background="true">$PARAM[image]</texture>
+                </control>
+                <include content="Dialog_Scrollbar">
+                    <param name="onleft" value="$PARAM[control_id]"/>
+                    <param name="onright" value="$PARAM[control_id]"/>
+                    <param name="height" value="550"/>
+                    <param name="right" value="1033" />
+                </include>
+
+                <include>Dialog_Standard_ItemCount</include>
+            </control>
+        </definition>
+    </include>    
+    
     <include name="Dialog_ManageArtworkList_Label">
         <param name="top" />
         <param name="color1" default="Black100"/>
@@ -410,7 +837,7 @@
         <param name="title_overlay" default="false" />
         <param name="bordersize" default="0" />
         <param name="aspectratio" default="scale" />
-        <param name="diffuse" default="diffuse/widgetfanart_new.png" />
+        <param name="diffuse" default="diffuse/widgetfanart.png" />
         <param name="image_offset_x" default="0" />
         <param name="image_w" default="100%"/>
         <param name="image_h" />
@@ -421,16 +848,9 @@
                     <left>$PARAM[image_offset_x]</left>
                     <control type="group">
                         <height>$PARAM[image_h]</height>
-                        <control type="image">
-                            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
-                        </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="Black12" border="4" background="true">common/diffuse_box.png</texture>
-                        </control>
+                        <include content="Layout_Image_Background">
+                            <param name="colordiffuse" value="Black12" />
+                        </include>
                         <control type="image">
                             <left>10</left>
                             <top>10</top>
@@ -448,14 +868,7 @@
                             <texture colordiffuse="D9333333">common/black-back.png</texture>
                             <visible>$PARAM[title_overlay]</visible>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
+                        <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
                     </control>
                     <control type="group">
                         <include content="def_top" condition="$PARAM[title_overlay]">
@@ -479,16 +892,9 @@
                     <left>$PARAM[image_offset_x]</left>
                     <control type="group">
                         <height>$PARAM[image_h]</height>
-                        <control type="image">
-                            <texture border="11" background="true" infill="false">common/$VAR[nofocus-shadow10]</texture>
-                        </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="Black12" border="4" background="true">common/diffuse_box.png</texture>
-                        </control>
+                        <include content="Layout_Image_Background">
+                            <param name="colordiffuse" value="Black12" />
+                        </include>
                         <control type="image">
                             <left>10</left>
                             <top>10</top>
@@ -506,15 +912,8 @@
                             <texture colordiffuse="D9333333">common/black-back.png</texture>
                             <visible>$PARAM[title_overlay]</visible>
                         </control>
-                        <control type="image">
-                            <left>10</left>
-                            <top>10</top>
-                            <right>10</right>
-                            <bottom>10</bottom>
-                            <texture colordiffuse="BoxWidget" border="4" background="true" infill="false">common/box21.png</texture>
-                            <visible>Skin.HasSetting(global.showborders)</visible>
-                        </control>
-                        <include content="def_widgetfocus">
+                        <include condition="Skin.HasSetting(global.showborders)">Layout_Image_Border</include>
+                        <include content="Def_SelectBox">
                             <param name="id" value="$PARAM[control_id]"/>
                         </include>
                     </control>
@@ -537,49 +936,4 @@
         </definition>
     </include>
 
-    <include name="Dialog_VideoManager_Buttons">
-        <control type="button" id="21">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[208]</label>
-            <visible>!Window.IsVisible(1190)</visible>
-        </control>
-        <control type="button" id="22">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[40014]</label>
-            <visible>Window.IsVisible(managevideoversions)</visible>
-        </control>
-        <control type="button" id="23">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[40015]</label>
-            <visible>Window.IsVisible(managevideoextras)</visible>
-        </control>
-        <control type="button" id="27">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[13511]</label>
-        </control>
-        <control type="button" id="24">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[40004]</label>
-            <visible>Window.IsVisible(managevideoversions)</visible>
-        </control>
-        <control type="button" id="28">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[118]</label>
-            <visible>Window.IsVisible(managevideoextras)</visible>
-        </control>
-        <control type="button" id="26">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[15015]</label>
-        </control>
-        <control type="button" id="29">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[40046]</label>
-            <visible>Window.IsVisible(managevideoversions)</visible>
-        </control>      
-        <control type="button" id="25">
-            <include>DefDialogButtons</include>
-            <label>$LOCALIZE[40023]</label>
-            <visible>Window.IsVisible(managevideoversions)</visible>
-        </control>      
-    </include>    
 </includes>

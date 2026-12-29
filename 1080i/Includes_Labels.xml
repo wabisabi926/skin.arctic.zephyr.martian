@@ -29,7 +29,6 @@
     </variable>
 
     <variable name="LabelTitle">
-        <value condition="$EXP[InGameMode]">$VAR[GameTitle]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
@@ -40,11 +39,10 @@
     </variable>
 
     <variable name="LabelYear">
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
         <value condition="!String.IsEqual(ListItem.DBType,movie) + Container.Content(tvshows) + String.IsEqual(Container.SortMethod,$LOCALIZE[20360])">$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[20360]]</value>
         <value condition="!String.IsEqual(ListItem.DBType,movie) + [Container.Content(tvshows) | Container.Content(episodes)] + String.IsEqual(Container.SortMethod,$LOCALIZE[568])">$INFO[ListItem.LastPlayed]</value>
-        <value condition="!String.IsEqual(ListItem.DBType,movie) + Container.Content(episodes)">$INFO[ListItem.Premiered]</value>
-        <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
+        <value condition="!String.IsEqual(ListItem.DBType,movie) + Container.Content(episodes) + !String.IsEmpty(ListItem.Premiered)">$INFO[ListItem.Premiered]</value>
+        <value>$INFO[ListItem.Year]</value>
     </variable>
 
     <variable name="LabelEpisodeZero">
@@ -58,7 +56,7 @@
     </variable>
 
     <variable name="LabelDirector">
-        <value condition="$EXP[InGameMode]">$VAR[GameStudio]</value>
+        <value condition="$EXP[InGameMode] + !String.IsEmpty(ListItem.Studio)">$INFO[ListItem.Studio]</value>
         <value condition="!String.IsEmpty(ListItem.Label) + Container.Content(songs)">$INFO[ListItem.Label]</value>
         <value condition="!String.IsEmpty(ListItem.Artist) + Container.Content(albums)">$INFO[ListItem.Artist]</value>
         <value condition="!String.IsEmpty(ListItem.Artist) + Container.Content(artists)">$INFO[ListItem.Artist]</value>
@@ -73,7 +71,6 @@
 
     <variable name="LabelGenre">
         <value condition="ListItem.IsCollection + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Set.Years))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Years)]$INFO[Container(44023).NumItems,  •  , $LOCALIZE[342]]$VAR[RatingLabel,  •  ,]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameGenre]</value>
         <value condition="Container.Content(albums)">$INFO[ListItem.Album]</value>
         <value condition="Control.HasFocus(5161)">$INFO[Container(5161).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container(5161).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container(5161).ListItem.Premiered,  •  ,]$VAR[LabelDurationTimeCheck,  •  ,]</value>
         <value condition="Control.HasFocus(5261)">$INFO[Container(5261).ListItem.Season,$LOCALIZE[20373] ,]$INFO[Container(5261).ListItem.Episode,  •  $LOCALIZE[20359] ,]$INFO[Container(5261).ListItem.Premiered,  •  ,]$VAR[LabelDurationTimeCheck,  •  ,]</value>
@@ -85,7 +82,6 @@
     </variable>
 
     <variable name="LabelPremieredYear">
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
         <value condition="!String.IsEmpty(ListItem.Premiered)">$INFO[ListItem.Premiered]</value>
         <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
     </variable>
@@ -157,7 +153,6 @@
     </variable>
     
     <variable name="LabelPlotBox">
-        <value condition="$EXP[InGameMode]">$VAR[GamePlot]</value>
         <value condition="!String.IsEmpty(ListItem.Property(Artist_Description))">$INFO[ListItem.Property(Artist_Description)]</value>
         <value condition="!String.IsEmpty(ListItem.Property(Album_Description))">$INFO[ListItem.Property(Album_Description)]</value>
         <value condition="!String.IsEmpty(ListItem.AddonDescription)">$INFO[ListItem.AddonDescription]</value>
@@ -633,7 +628,6 @@
         <value condition="Control.HasFocus(13) + Window.IsVisible(DialogAddonInfo.xml)">$LOCALIZE[21340]</value>
         <value condition="Control.HasFocus(10) + Window.IsVisible(DialogAddonInfo.xml)">$LOCALIZE[24996]</value>
         <value condition="Control.HasFocus(9001) + Window.IsVisible(DialogMusicInfo.xml)">$LOCALIZE[208]</value>
-        <value condition="Control.HasFocus(9002) + Window.IsVisible(DialogMusicInfo.xml)">$LOCALIZE[31037]</value>
         <value condition="Control.HasFocus(9003) + Window.IsVisible(DialogMusicInfo.xml)">$LOCALIZE[31230]</value>
         <value condition="Control.HasFocus(9004) + Window.IsVisible(DialogMusicInfo.xml)">$LOCALIZE[31229]</value>
         <value condition="Control.HasFocus(9005) + Window.IsVisible(DialogMusicInfo.xml)">$LOCALIZE[31226]</value>
@@ -663,15 +657,10 @@
         <value condition="Control.HasFocus(11002) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[31228]</value>
         <value condition="Control.HasFocus(11003) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[31818]</value>
         <value condition="Control.HasFocus(11005) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[39123]</value>
-        <value condition="Control.HasFocus(11006) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[5]</value>
-        <value condition="Control.HasFocus(13) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[31497]</value>
-        <value condition="Control.HasFocus(14) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[40000]</value>
-        <value condition="Control.HasFocus(15) + Window.IsVisible(DialogVideoInfo.xml)">$LOCALIZE[40211]</value>
         <value condition="Control.HasFocus(12) + Window.IsVisible(DialogAddonInfo.xml)">$LOCALIZE[518]</value>
         <value condition="Control.HasFocus(9) + Window.IsVisible(DialogAddonInfo.xml)">$LOCALIZE[24020]</value>
         <value condition="Control.HasFocus(8) + Window.IsVisible(DialogAddonInfo.xml)">$LOCALIZE[24138]</value>
         <value condition="Control.HasFocus(14) + Window.IsVisible(DialogAddonInfo.xml)">$LOCALIZE[24069]</value>
-        <value condition="Control.HasFocus(7) + Window.IsVisible(DialogAddonInfo.xml)">$INFO[Control.GetLabel(7)]</value>
         <value condition="Control.HasFocus(6) + Window.IsVisible(DialogAddonInfo.xml)">$INFO[Control.GetLabel(6)]</value>
         <value condition="Control.HasFocus(11) + Window.IsVisible(DialogPVRInfo.xml)">$LOCALIZE[826]</value>
         <value condition="Control.HasFocus(9) + Window.IsVisible(DialogPVRInfo.xml)">$LOCALIZE[19026]</value>
@@ -683,7 +672,6 @@
         <value condition="Control.HasFocus(6) + Window.IsVisible(DialogPVRInfo.xml) + ListItem.IsRecording">$LOCALIZE[265]</value>
         <value condition="Control.HasFocus(6) + Window.IsVisible(DialogPVRInfo.xml) + [ListItem.HasTimer | ListItem.IsRecording | ListItem.HasReminder | ListItem.HasReminderRule]">$LOCALIZE[19060]</value>
         <value condition="Control.HasFocus(6) + Window.IsVisible(DialogPVRInfo.xml)">$LOCALIZE[264]</value>
-        <value condition="Control.HasFocus(9020)">$LOCALIZE[31141]</value>
         <value condition="Control.HasFocus(10001)">$LOCALIZE[208]</value>
         <value condition="Control.HasFocus(10002)">$LOCALIZE[1024]</value>
         <value condition="Control.HasFocus(10004)">$LOCALIZE[31451]$INFO[Container(9911).ListItem.Label,: ,]</value>
@@ -691,27 +679,15 @@
         <value condition="Control.HasFocus(10006)">$LOCALIZE[31170]</value>
         <value condition="Control.HasFocus(10019)">$LOCALIZE[16106]</value>
         <value condition="Control.HasFocus(10021)">$LOCALIZE[31203]</value>
-        <value condition="Control.HasFocus(9021)">$LOCALIZE[182]</value>
         <value condition="Control.HasFocus(8)">$LOCALIZE[208]</value>
         <value condition="Control.HasFocus(666)">$LOCALIZE[31039]</value>
         <value condition="Control.HasFocus(667)">$LOCALIZE[31040]</value>
-        <value condition="Control.HasFocus(9019)">$LOCALIZE[21888]</value>
-        <value condition="Control.HasFocus(9018)">$LOCALIZE[31037]</value>
         <value condition="Control.HasFocus(11)">$LOCALIZE[20410]</value>
-        <value condition="Control.HasFocus(1998)">$LOCALIZE[20410]</value>
-        <value condition="Control.HasFocus(9012)">$LOCALIZE[31206]</value>
-        <value condition="Control.HasFocus(51)">$LOCALIZE[31036]</value>
         <value condition="Control.HasFocus(7) + String.IsEmpty(ListItem.UserRating)">$LOCALIZE[38023]</value>
         <value condition="Control.HasFocus(7) + !String.IsEmpty(ListItem.UserRating)">$INFO[ListItem.UserRating,$LOCALIZE[38018]: ]</value>
         <value condition="Control.HasFocus(6)">$LOCALIZE[184]</value>
         <value condition="Control.HasFocus(10)">$LOCALIZE[13405]</value>
-        <value condition="Control.HasFocus(9010)">$LOCALIZE[16106]</value>
         <value condition="Control.HasFocus(9003)">$LOCALIZE[31141]</value>
-        <value condition="Control.HasFocus(48)">$LOCALIZE[184]</value>
-        <value condition="Control.HasFocus(54)">$LOCALIZE[13405]</value>
-        <value condition="Control.HasFocus(49)">$LOCALIZE[31170]</value>
-        <value condition="Control.HasFocus(9035)">$LOCALIZE[31159] $INFO[ListItem.Director]</value>
-        <value condition="Control.HasFocus(9036)">$LOCALIZE[31171] $INFO[ListItem.Studio]</value>
     </variable>
 
     <variable name="VideoListLabelHeader">
@@ -867,10 +843,7 @@
         <value condition="Control.IsVisible(50)">$INFO[Container(50).CurrentItem] / $INFO[Container(50).NumItems]</value>
         <value condition="Control.IsVisible(10)">$INFO[Container(10).CurrentItem] / $INFO[Container(10).NumItems]</value>
         <value condition="Control.IsVisible(211)">$INFO[Container(211).CurrentItem] / $INFO[Container(211).NumItems]</value>
-    </variable>
-
-    <variable name="DialogFileBrowserLabel">
-        <value condition="Control.HasFocus(450)">$INFO[Container(450).CurrentItem] / $INFO[Container(450).NumItems]</value>
+        <value condition="Control.IsVisible(450)">$INFO[Container(450).CurrentItem] / $INFO[Container(450).NumItems]</value>
     </variable>
 
     <variable name="FadetimeLabel">
@@ -938,7 +911,6 @@
     </variable>
 
     <variable name="Label_Studio">
-        <value condition="$EXP[InGameMode]">$VAR[GameStudio]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_studio))">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_studio)]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Network.1.Name))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Network.1.Name)]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio.1.Name))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Studio.1.Name)]</value>
@@ -967,16 +939,6 @@
 
     <variable name="Label_AddonLastUpdate">
         <value condition="!String.IsEmpty(ListItem.AddonLastUpdated)">$INFO[ListItem.AddonLastUpdated]$INFO[ListItem.AddonOrigin,  •  ,]</value>
-    </variable>
-
-    <variable name="Label_FileNameAndPath">
-        <value condition="!String.IsEmpty(ListItem.DecodedFileNameAndPath)">$INFO[ListItem.DecodedFileNameAndPath]</value>
-        <value>$INFO[ListItem.FileNameAndPath]</value>
-    </variable>
-
-    <variable name="Label_VideoManager_FileNameAndPath">
-        <value condition="Control.HasFocus(50) + !String.IsEmpty(Container(50).ListItem.DecodedFileNameAndPath)">$INFO[Container(50).ListItem.DecodedFileNameAndPath]</value>
-        <value condition="Control.HasFocus(50)">$INFO[Container(50).ListItem.FileNameAndPath]</value>
     </variable>
 
     <variable name="LabelGenreHomeSmallWidget">
@@ -1248,9 +1210,21 @@
         <value>$LOCALIZE[231]</value>
     </variable>
 
+    <variable name="Label_Settings_Indent">
+        <value>-&#160;</value>
+    </variable>
+
+    <variable name="Label_SelectGame_Left">
+        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>  
+        <value>$INFO[ListItem.Label]</value>    
+    </variable>
+
+    <variable name="Label_SelectGame_Right">
+        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label]</value>   
+    </variable>
+    
     <variable name="Label_MediaInfoList_LabelTwo">
         <value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[20360]]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
         <value>$INFO[ListItem.Label2]</value>
     </variable>
 
@@ -1279,13 +1253,13 @@
     </variable>
 
     <variable name="Label_List_50_LabelTwo">
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
         <value condition="[Container.Content(songs) | Container.Content(albums) | Container.Content(musicvideos)] + String.IsEqual(Container.SortMethod,$LOCALIZE[38018])">$VAR[LabelDurationMusic]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]</value>
         <value condition="String.IsEqual(ListItem.DBType,season) + !Control.IsVisible(516)">$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[20360]]</value>
         <value condition="Container.Content(addons) + String.IsEqual(Container.SortMethod,$LOCALIZE[551]) + !Skin.HasSetting(hide.markers)">$INFO[ListItem.AddonVersion]</value>
         <value condition="Container.Content(episodes) + String.IsEqual(Container.SortMethod,$LOCALIZE[552]) + !String.StartsWith(Container.FolderPath,videodb://recentlyadded)">$INFO[ListItem.Date]</value>        
         <value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,musicvideo) | $EXP[IsVideoAssets]">$VAR[LabelDuration]</value>
+        <value condition="$EXP[InGameMode]">$INFO[ListItem.Year]</value>
         <value>$INFO[ListItem.Label2]</value>
     </variable>
 
@@ -1301,10 +1275,10 @@
     </variable>
 
     <variable name="Label_List_50_Extended_LabelTwo">
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
         <value condition="[Container.Content(songs) | Container.Content(albums) | Container.Content(musicvideos)]">$VAR[LabelDurationMusic]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,musicvideo) | $EXP[IsVideoAssets]">$VAR[LabelDuration]</value>
+        <value condition="$EXP[InGameMode]">$INFO[ListItem.Year]</value>
         <value>$INFO[ListItem.Label2]</value>
     </variable>
 
@@ -1312,7 +1286,6 @@
         <value condition="$EXP[IsMediaInfoList] + [!String.IsEmpty(ListItem.VideoCodec) | !String.IsEmpty(ListItem.AudioCodec)]">$VAR[Label_List_MediaInfo_Label2]</value>
         <value condition="$EXP[IsMediaInfoList] + !ListItem.IsParentFolder">$LOCALIZE[19055]</value>
         <value condition="ListItem.IsCollection">$LOCALIZE[31476]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameGenre]</value>
         <value condition="String.IsEqual(ListItem.DBType,season) + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.Premiered)">$INFO[ListItem.Premiered]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode) + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
@@ -1348,7 +1321,8 @@
     </variable>
 
     <variable name="Label_View_55_Info_SubLabel">
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]$VAR[GameRating,  •  ]</value>
+        <value condition="$EXP[InGameMode] + !String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Year,,  •  ]$INFO[ListItem.Rating]</value>
+        <value condition="$EXP[InGameMode]">$INFO[ListItem.Year]</value>
         <value condition="String.IsEqual(ListItem.DBType,movie)">$INFO[ListItem.Year]$VAR[LabelDurationTimeCheck,  •  ]$VAR[RatingLabel,  •  ]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Episode,, $LOCALIZE[20360]]$INFO[ListItem.Property(UnWatchedEpisodes),  •  , $LOCALIZE[16101]]$VAR[RatingLabel,  •  ]</value>
         <value condition="String.IsEqual(ListItem.DBType,set)">$INFO[ListItem.Year]$VAR[RatingLabel,  •  ]</value>
@@ -1357,7 +1331,6 @@
     
     <variable name="Label_View_513_Genre">
         <value condition="ListItem.IsCollection">$LOCALIZE[31476]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameGenre]</value>
         <value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
         <value>$LOCALIZE[19055]</value>
     </variable>
@@ -1369,17 +1342,15 @@
 
     <variable name="Label_View_514_GenreAlbum">
         <value condition="ListItem.IsCollection">$LOCALIZE[31476]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameGenre]</value>
         <value condition="Container.Content(albums) + !String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value>
-        <value condition="[Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
         <value condition="!String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Genre]</value>
         <value condition="!String.IsEmpty(ListItem.Property(Artist_Genre))">$INFO[ListItem.Property(Artist_Genre)]</value>
     </variable>
 
     <variable name="Label_View_514_YearDurationRating">
         <value condition="ListItem.IsCollection">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Years),,  •  ]$INFO[Container(44023).NumItems]$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.NumItems),/,] $LOCALIZE[31030]$VAR[RatingLabel,  •  ,]$VAR[Label_Movie_Ratings]</value>
-        <value condition="$EXP[InGameMode] + !String.IsEmpty(ListItem.Rating)">$VAR[GameYear,,  •  ]$VAR[GameRating]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
+        <value condition="$EXP[InGameMode] + !String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Year,,  •  ]$INFO[ListItem.Rating]</value>
+        <value condition="$EXP[InGameMode]">$INFO[ListItem.Year]</value>
         <value condition="String.IsEqual(ListItem.DBType,movie) | Container.Content(movies) | Container.Content(sets) | $EXP[IsVideoAssets]">$INFO[ListItem.Year]$VAR[LabelDurationTimeCheck,  •  ,]$VAR[RatingLabel,  •  ,]$VAR[Label_Movie_Ratings]</value>
         <value condition="Container.Content(tvshows) | Container.Content(seasons)">$INFO[ListItem.Year,,  •  ]$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[20360]] $INFO[ListItem.Property(UnWatchedEpisodes),  •  , $LOCALIZE[16101]]$VAR[RatingLabel,  •  ,]$VAR[Label_TvShow_Ratings]</value>
         <value condition="Container.Content(episodes)">$INFO[ListItem.Season,$LOCALIZE[20373] ,]$INFO[ListItem.Episode,  •  $LOCALIZE[20359] ,]$VAR[LabelPremieredYear,  •  ]$VAR[LabelDurationTimeCheck,  •  ,]$VAR[RatingLabel,  •  ,]$VAR[Label_TvShow_Ratings]</value>
@@ -1387,8 +1358,8 @@
     </variable>
 
     <variable name="Label_View_519_YearDurationRating">
-        <value condition="$EXP[InGameMode] + !String.IsEmpty(ListItem.Rating)">$VAR[GameYear,,  •  ]$VAR[GameRating]</value>
-        <value condition="$EXP[InGameMode]">$VAR[GameYear]</value>
+        <value condition="$EXP[InGameMode] + !String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Year,,  •  ]$INFO[ListItem.Rating]</value>
+        <value condition="$EXP[InGameMode]">$INFO[ListItem.Year]</value>
         <value condition="Container.Content(movies) | String.IsEqual(ListItem.DBType,movie)">$INFO[ListItem.Year]$VAR[LabelDurationTimeCheck,  •  ,]$VAR[RatingLabel,  •  ,]$VAR[Label_Movie_Ratings]</value>
         <value condition="Container.Content(tvshows) | Container.Content(seasons)">$INFO[ListItem.Year,,  •  ]$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[20360]] $INFO[ListItem.Property(UnWatchedEpisodes),  •  , $LOCALIZE[16101]]$VAR[RatingLabel,  •  ,]$VAR[Label_TvShow_Ratings]</value>
         <value condition="ListItem.IsCollection">$INFO[Container(44023).NumItems]$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.NumItems),/,] $LOCALIZE[31030]</value>
@@ -1677,4 +1648,12 @@
         <value>$LOCALIZE[31101]</value>
     </variable>
 
+    <variable name="Label_AddonStatus">
+        <value condition="!String.IsEmpty(ListItem.AddonBroken)">&#59653;</value>
+        <value condition="ListItem.Property(addon.orphaned)">&#59655;</value>
+        <value condition="ListItem.Property(addon.downloading)">&#59651;</value>
+        <value condition="ListItem.Property(addon.isinstalled) + !ListItem.Property(addon.isenabled)">&#59654;</value>
+        <value condition="ListItem.Property(addon.hasupdate)">&#59648;</value>
+        <value condition="ListItem.Property(addon.isinstalled)">&#62698;</value>
+    </variable>
 </includes>

@@ -52,7 +52,7 @@
                 <control type="grouplist" id="5">
                     <scrolltime>0</scrolltime>
                     <description>Control Area</description>
-                    <left>500</left>
+                    <left>450</left>
                     <right>0</right>
                     <top>140</top>
                     <bottom>10</bottom>
@@ -170,39 +170,37 @@
         </control>
         <control type="button" id="7">
             <description>Default Button</description>
-            <include>DefSettingsButtonGradient</include>
+            <include>DefSettingsButton</include>
         </control>
         <control type="radiobutton" id="8">
-            <radioposx>1200</radioposx>
             <description>Default Radio Button</description>
-            <include>DefSettingsButtonGradient</include>
+            <include>DefSettingsButton</include>
         </control>
         <control type="spincontrolex" id="9">
             <description>Default Spin Control</description>
-            <include>DefSettingsButtonGradient</include>
+            <include>DefSettingsButton</include>
         </control>
         <control type="togglebutton" id="10">
             <width>450</width>
             <description>Default Category Button</description>
-            <include>DefSettingsButtonGradient</include>
+            <include>DefSettingsButton</include>
         </control>
         <control type="colorbutton" id="15">
 			<description>Default ColorButton</description>
-			<include>DefSettingsButtonGradient</include>
+			<include>DefSettingsButton</include>
 		</control>
         <control type="sliderex" id="13">
             <font>Small33</font>
-            <include>DefSettingsButtonGradient</include>
+            <include>DefSettingsButton</include>
         </control>
         <control type="grouplist" id="5">
             <enable>false</enable>
             <height>1</height>
             <control type="label" id="14">
                 <font>Button</font>
-                <textoffsetx>0</textoffsetx>
+                <textoffsetx>30</textoffsetx>
                 <textcolor>PanelWhite30</textcolor>
-                <include>DefSettingsButtonGradient</include>
-                <animation effect="slide" start="0" end="-20,0" time="0" condition="true">Conditional</animation>
+                <include>DefSettingsButton</include>
             </control>
         </control>
     </controls>
