@@ -50,8 +50,10 @@ jobs:
 
           BRANCH="${GITHUB_REF_NAME}"
           SAFE_BRANCH="${BRANCH//\//-}"
-          ZIP_NAME="${ADDON_ID}-${SAFE_BRANCH}-${VERSION}.zip"
-          TAG="v${VERSION}-${SAFE_BRANCH}"
+          # Kodi 的预发布版本可含 '~'（如 4.2.0~beta1），但 Git tag 禁止 '~'，统一转为 '-'
+          SAFE_VERSION="${VERSION//\~/-}"
+          ZIP_NAME="${ADDON_ID}-${SAFE_BRANCH}-${SAFE_VERSION}.zip"
+          TAG="v${SAFE_VERSION}-${SAFE_BRANCH}"
 
           CHANGED=false
           if [ "${FORCE:-false}" = "true" ]; then

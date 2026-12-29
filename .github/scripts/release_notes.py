@@ -118,9 +118,11 @@ def parse_sections(news: str) -> list[dict]:
 
 
 def version_key(title: str) -> tuple[int, ...] | None:
-    if not re.fullmatch(r"\d+(?:\.\d+)*", title):
+    # 兼容 Kodi 预发布版本号（如 4.2.0~beta1），按主版本号匹配 <news> 中的条目
+    m = re.fullmatch(r"(\d+(?:\.\d+)*)(?:[~.-]?(?:alpha|beta|rc)\d*)?", title)
+    if not m:
         return None
-    return tuple(int(p) for p in title.split("."))
+    return tuple(int(p) for p in m.group(1).split("."))
 
 
 def tag_version(tag: str) -> tuple[int, ...] | None:
