@@ -38,6 +38,7 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
           FORCE: ${{ inputs.force }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
 
@@ -64,6 +65,9 @@ jobs:
             OLD_VERSION=$(git show "${BEFORE_SHA}:addon.xml" | python3 -c "import sys, xml.etree.ElementTree as ET; print(ET.fromstring(sys.stdin.read()).get('version'))")
             echo "Previous version: ${OLD_VERSION}"
             if [ "$OLD_VERSION" != "$VERSION" ]; then
+              CHANGED=true
+            elif ! gh release view "$TAG" >/dev/null 2>&1; then
+              echo "Release ${TAG} 尚不存在，补发打包"
               CHANGED=true
             fi
           else
